@@ -4,19 +4,31 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>HTTP benchmark in motion</title>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Alice&amp;family=Nunito:ital,wght@0,400..800;1,400..700&amp;family=JetBrains+Mono:ital,wght@0,400..600;1,400&amp;display=swap"
+		/>
 		<style>
 			* {
 				box-sizing: border-box;
 			}
 			body {
+				--row-gap: 12px;
+				--pink: #c91b66;
+				--rose: linear-gradient(270deg, #ff3988, #d5aff2);
+				--blue: linear-gradient(90deg, #e1efff, #bfcdf9);
 				margin: 0;
-				color: #242424;
-				background: #fff;
-				font:
-					15px/1.5 ui-monospace,
-					SFMono-Regular,
-					Consolas,
-					monospace;
+				color: #595465;
+				background:
+					radial-gradient(ellipse at top left, #ffeff4, transparent 40%),
+					radial-gradient(ellipse at top right, #eff7ff, transparent 40%),
+					linear-gradient(white, #f8f8ff) fixed;
+				font: 16px/1.5 Nunito, system-ui, sans-serif;
+			}
+			h1, h2 {
+				color: #282431;
+				font-family: Alice, Georgia, serif;
+				font-weight: 400;
 			}
 			main {
 				max-width: 1280px;
@@ -25,7 +37,7 @@
 			}
 			h1 {
 				margin: 0 0 8px;
-				font-size: clamp(24px, 3vw, 36px);
+				font-size: clamp(32px, 5vw, 64px);
 				line-height: 1.2;
 			}
 			p {
@@ -46,15 +58,21 @@
 			select,
 			button {
 				min-height: 42px;
-				border: 1px solid #888;
-				border-radius: 3px;
+				border: 1px solid #d9d9eb;
+				border-radius: 10px;
 				padding: 8px 12px;
 				background: #fff;
 				color: inherit;
 				font: inherit;
 			}
-			button {
+			button, summary {
+				color: var(--pink);
+				font-weight: 600;
 				cursor: pointer;
+			}
+			button:hover, #pause {
+				background: #fff0f6;
+				border-color: #ffcfe4;
 			}
 			.speed {
 				min-width: 160px;
@@ -63,14 +81,13 @@
 				width: 100%;
 				height: 34px;
 				margin: 0;
-				accent-color: #2456bb;
+				accent-color: var(--pink);
 			}
 			details {
 				margin: 16px 0;
 			}
 			summary {
 				width: fit-content;
-				cursor: pointer;
 			}
 			#frameworks {
 				display: grid;
@@ -88,22 +105,24 @@
 				flex-shrink: 0;
 				width: 18px;
 				height: 18px;
-				accent-color: #2456bb;
+				accent-color: var(--pink);
 			}
 			:focus-visible {
-				outline: 3px solid #2456bb;
+				outline: 3px solid var(--pink);
 				outline-offset: 3px;
 			}
 			#field {
+				font-size: 15px;
 				padding: 12px;
-				border: 5px solid #484848;
-				background: #eee;
+				border: 1px solid #e6e6f4;
+				background: #fff;
+				box-shadow: 0 12px 36px #8383cf12;
 			}
 			.row {
 				display: grid;
-				grid-template-columns: 48px 270px minmax(0, 1fr);
+				grid-template-columns: 48px 292px minmax(0, 1fr);
 				align-items: center;
-				gap: 12px;
+				gap: var(--row-gap);
 				min-height: 64px;
 			}
 			.name {
@@ -112,8 +131,10 @@
 				align-items: center;
 				gap: 12px;
 				padding: 8px 12px;
-				color: #fff;
-				background: #444;
+				color: #282431;
+				font-weight: 600;
+				background: #f8f8ff;
+				border-radius: 16px;
 			}
 			.logo {
 				display: grid;
@@ -146,9 +167,9 @@
 				bottom: -3px;
 				width: 20px;
 				height: 20px;
-				border: 1px solid #bbb;
+				border: 1px solid #e6e6f4;
 				border-radius: 50%;
-				background: #eee;
+				background: #fff;
 				font-size: 9px;
 			}
 			.logo .runtime-badge img {
@@ -164,11 +185,15 @@
 			}
 			.runtime {
 				display: block;
-				color: #ddd;
+				color: var(--pink);
 				font-size: 11px;
 			}
+			.value, .memory-series, #memory-axis {
+				font-family: "JetBrains Mono", ui-monospace, monospace;
+				font-variant-numeric: tabular-nums;
+			}
 			.value {
-				align-self: center;
+				color: #277c59;
 				white-space: nowrap;
 				font-size: 12px;
 			}
@@ -199,7 +224,7 @@
 				margin-inline-start: auto;
 				padding: 3px 8px;
 				border: 1px solid #ccc;
-				border-radius: 3px;
+				border-radius: 10px;
 				font-size: 12px;
 			}
 			.memory-legend {
@@ -222,102 +247,62 @@
 				flex-shrink: 0;
 				width: 14px;
 				height: 14px;
-				background: #2456bb;
+				background: var(--blue);
+				border-radius: 50%;
 			}
 			.memory-legend .after i {
-				background: #b65d15;
+				background: var(--rose);
 			}
 			#memory-chart {
-				display: flex;
-				gap: 12px;
+				--label-width: 166px;
+				padding: 20px 84px 0 0;
+				font-size: 14px;
 			}
-			#memory-chart[hidden] {
-				display: none;
+			#memory-groups {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			#memory-groups .row {
+				grid-template-columns: 48px var(--label-width) minmax(0, 1fr);
+			}
+			#memory-groups .name {
+				display: block;
+			}
+			.memory-series {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				color: #455a95;
+				font-weight: 600;
+				white-space: nowrap;
+			}
+			.memory-series.after {
+				color: var(--pink);
+			}
+			.memory-series + .memory-series {
+				margin-top: 4px;
+			}
+			.memory-bar {
+				flex-shrink: 0;
+				height: 12px;
+				border-radius: 999px;
+				background: var(--blue);
+			}
+			.after .memory-bar {
+				background: var(--rose);
 			}
 			#memory-axis {
 				position: relative;
-				flex: 0 0 44px;
-				height: 260px;
-				margin-top: 56px;
+				margin-left: calc(48px + var(--label-width) + 2 * var(--row-gap));
+				height: 28px;
+				border-top: 1px solid #ccc9da;
 				font-size: 12px;
 			}
 			#memory-axis span {
 				position: absolute;
-				right: 0;
-				transform: translateY(50%);
-			}
-			.memory-scroll {
-				min-width: 0;
-				overflow-x: auto;
-			}
-			#memory-groups {
-				display: flex;
-				gap: 12px;
-				width: max-content;
-				min-width: 100%;
-				margin: 0;
-				padding: 56px 40px 0 12px;
-				list-style: none;
-				background: repeating-linear-gradient(
-					to top,
-					#ddd 0 1px,
-					transparent 1px var(--grid-step)
-				);
-				background-size: 100% 260px;
-				background-position: left 56px;
-				background-repeat: no-repeat;
-			}
-			.memory-group {
-				display: flex;
-				flex-direction: column;
-				width: 96px;
-				flex-shrink: 0;
-			}
-			.memory-name {
-				order: 1;
-				min-height: 80px;
-				padding-top: 12px;
-				text-align: center;
-				overflow-wrap: anywhere;
-				font-size: 12px;
-			}
-			.memory-name span {
-				display: block;
-				color: #555;
-				font-size: 11px;
-			}
-			.memory-bars {
-				display: flex;
-				align-items: end;
-				justify-content: center;
-				gap: 8px;
-				height: 260px;
-				flex-shrink: 0;
-				box-shadow: inset 0 -1px #888;
-				font-size: 12px;
-			}
-			.memory-column {
-				position: relative;
-				width: 44px;
-			}
-			.memory-value {
-				position: absolute;
-				bottom: calc(100% + 6px);
-				left: 50%;
-				transform: rotate(-45deg);
-				transform-origin: bottom left;
-				white-space: nowrap;
-				font-size: 10px;
-			}
-			.memory-bar {
-				display: block;
-				width: 16px;
-				height: 100%;
-				margin: 0 auto;
-				background: #2456bb;
-			}
-			.after .memory-bar {
-				background: #b65d15;
+				top: 4px;
+				transform: translateX(-50%);
 			}
 			.visually-hidden {
 				position: absolute;
@@ -332,20 +317,29 @@
 				font-size: 12px;
 			}
 			a {
-				color: #2456bb;
+				color: var(--pink);
 			}
 			@media (max-width: 700px) {
+				body {
+					--row-gap: 8px;
+				}
 				main {
 					margin: 24px auto;
 					padding: 0 12px;
 				}
+				#memory-chart {
+					font-size: 12px;
+					padding-right: 72px;
+					--label-width: clamp(90px, 29vw, 130px);
+				}
+				#memory-axis span:not(:first-child):not(:last-child) {
+					display: none;
+				}
 				#field {
 					padding: 8px;
-					border-width: 3px;
 				}
 				.row {
-					grid-template-columns: 48px 114px minmax(0, 1fr);
-					gap: 8px;
+					grid-template-columns: 48px 130px minmax(0, 1fr);
 					min-height: 70px;
 				}
 				.name {
@@ -440,16 +434,13 @@
 					<span class="memory-hint">Lower is better</span>
 				</div>
 				<div id="memory-chart">
-					<div id="memory-axis" aria-hidden="true"></div>
-					<div
-						class="memory-scroll"
-						tabindex="0"
-						role="region"
+					<ul
+						id="memory-groups"
+						role="list"
 						aria-labelledby="memory-heading"
 						aria-describedby="memory-description"
-					>
-						<ul id="memory-groups" role="list"></ul>
-					</div>
+					></ul>
+					<div id="memory-axis" aria-hidden="true"></div>
 				</div>
 				<p id="memory-empty" hidden>
 					No frameworks selected. Choose frameworks or a runtime

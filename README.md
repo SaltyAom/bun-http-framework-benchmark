@@ -172,7 +172,7 @@ To view the results as bouncing balls, serve the repository from its root.
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Choose an endpoint or the overall score in the visual comparison. The vertical memory chart below the balls shows RSS after validation and after the final timed trial. [Open the visual comparison](http://127.0.0.1:8765/visual/).
+Choose an endpoint or the overall score in the visual comparison. The horizontal memory bars show RSS after validation and after the final timed trial. By default, frameworks with the lowest final RSS appear first. [Open the visual comparison](http://127.0.0.1:8765/visual/).
 
 These results are measured in req/s:
 

@@ -63,6 +63,26 @@ function createLogo(framework) {
 	return icon
 }
 
+function appendRowLabel(item, row) {
+	const logo = createLogo(row.framework)
+	const badge = createLogo(row.runtime)
+	badge.classList.add('runtime-badge')
+	logo.append(badge)
+
+	const name = document.createElement('div')
+	name.className = 'name'
+	const framework = document.createElement('span')
+	framework.className = 'framework'
+	framework.textContent = row.framework
+	const runtime = document.createElement('span')
+	runtime.className = 'runtime'
+	runtime.textContent = row.runtime
+	framework.append(runtime)
+	name.append(framework)
+	item.append(logo, name)
+	return name
+}
+
 const workloadMetrics = ['Ping', 'Query', 'Body', 'Video']
 export const metrics = ['Average', 'Geomean', ...workloadMetrics]
 const storageKey = 'bun-http-benchmark:visual-options'
@@ -269,8 +289,6 @@ async function mount() {
 	const memoryChart = document.querySelector('#memory-chart')
 	const memoryAxis = document.querySelector('#memory-axis')
 	const memoryGroups = document.querySelector('#memory-groups')
-	const memoryLegend = document.querySelector('.memory-legend')
-	const memoryScroll = document.querySelector('.memory-scroll')
 	const memoryEmpty = document.querySelector('#memory-empty')
 	const memorySort = document.querySelector('#memory-sort')
 	const memoryView = document.querySelector('#memory-view')
@@ -290,14 +308,10 @@ async function mount() {
 			overall.textContent = 'Geometric mean'
 		}
 		const scale = memoryScale(rows)
-		memoryGroups.style.setProperty(
-			'--grid-step',
-			`${(scale.step / scale.maximum) * 100}%`
-		)
 		for (let value = 0; value <= scale.maximum; value += scale.step) {
 			const tick = document.createElement('span')
 			tick.textContent = Number(value.toPrecision(3)).toString()
-			tick.style.bottom = `${(value / scale.maximum) * 100}%`
+			tick.style.left = `${(value / scale.maximum) * 100}%`
 			memoryAxis.append(tick)
 		}
 		memorySection.hidden = false
@@ -427,19 +441,6 @@ async function mount() {
 			travel = lane ? Math.max(0, lane.clientWidth - 36) : 0
 			paint(playbackElapsed(elapsed, startedAt, performance.now(), rate))
 		}
-		function measureMemoryLegend() {
-			const lastGroup = memoryGroups.lastElementChild
-			if (!lastGroup) {
-				memoryLegend.style.removeProperty('width')
-				return
-			}
-			const left = memoryLegend.getBoundingClientRect().left
-			const right = Math.min(
-				lastGroup.getBoundingClientRect().right,
-				memoryScroll.getBoundingClientRect().right
-			)
-			memoryLegend.style.width = `${Math.max(0, right - left)}px`
-		}
 		function renderMemory(selected) {
 			beforeLegend.hidden = memoryView.value === 'after'
 			afterLegend.hidden = memoryView.value === 'before'
@@ -448,13 +449,8 @@ async function mount() {
 			memoryGroups.replaceChildren(
 				...sortMemory(selected, memorySort.value).map((row) => {
 					const group = document.createElement('li')
-					group.className = 'memory-group'
-					const name = document.createElement('div')
-					name.className = 'memory-name'
-					name.textContent = row.framework
-					const runtime = document.createElement('span')
-					runtime.textContent = row.runtime
-					name.append(runtime)
+					group.className = 'row'
+					appendRowLabel(group, row)
 					const bars = document.createElement('div')
 					bars.className = 'memory-bars'
 					if (row.memory) {
@@ -467,27 +463,25 @@ async function mount() {
 								memoryView.value !== key
 							)
 								continue
-							const column = document.createElement('div')
-							column.className = `memory-column ${key}`
-							column.style.height = `${(row.memory[key] / scale.maximum) * 100}%`
+							const series = document.createElement('div')
+							series.className = `memory-series ${key}`
 							const value = document.createElement('span')
-							value.className = 'memory-value'
 							const labelText = document.createElement('span')
 							labelText.className = 'visually-hidden'
 							labelText.textContent = `${label} `
 							value.append(labelText, `${row.memory[display]} MB`)
 							const bar = document.createElement('span')
 							bar.className = 'memory-bar'
+							bar.style.width = `${(row.memory[key] / scale.maximum) * 100}%`
 							bar.setAttribute('aria-hidden', 'true')
-							column.append(value, bar)
-							bars.append(column)
+							series.append(bar, value)
+							bars.append(series)
 						}
 					} else bars.textContent = 'Unavailable'
-					group.append(name, bars)
+					group.append(bars)
 					return group
 				})
 			)
-			measureMemoryLegend()
 		}
 		function render(reset = false) {
 			elapsed = reset
@@ -509,19 +503,11 @@ async function mount() {
 			balls = selected.map((row) => {
 				const item = document.createElement('div')
 				item.className = 'row'
-				const name = document.createElement('div')
-				name.className = 'name'
-				const framework = document.createElement('span')
-				framework.className = 'framework'
-				framework.textContent = row.framework
-				const runtimeName = document.createElement('span')
-				runtimeName.className = 'runtime'
-				runtimeName.textContent = row.runtime
-				framework.append(runtimeName)
+				const name = appendRowLabel(item, row)
 				const value = document.createElement('span')
 				value.className = 'value'
 				value.textContent = `${row.display[metric.value]} req/s`
-				name.append(framework, value)
+				name.append(value)
 				const lane = document.createElement('div')
 				lane.className = 'lane'
 				lane.setAttribute('aria-hidden', 'true')
@@ -532,11 +518,7 @@ async function mount() {
 					colors[rows.indexOf(row) % colors.length]
 				)
 				lane.append(ball)
-				const logo = createLogo(row.framework)
-				const runtime = createLogo(row.runtime)
-				runtime.classList.add('runtime-badge')
-				logo.append(runtime)
-				item.append(logo, name, lane)
+				item.append(lane)
 				field.append(item)
 				return { ball, value: row.throughput[metric.value] }
 			})
@@ -584,10 +566,6 @@ async function mount() {
 			syncMotion()
 		})
 		new ResizeObserver(measure).observe(field)
-		new ResizeObserver(measureMemoryLegend).observe(memoryScroll)
-		memoryScroll.addEventListener('scroll', measureMemoryLegend, {
-			passive: true
-		})
 		for (const control of [
 			metric,
 			preset,
