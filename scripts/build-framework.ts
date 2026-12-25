@@ -46,7 +46,7 @@ const result = await Bun.build({
 		'uWebSockets.js'
 	],
 	plugins: isElysiaAot
-		? [aot(entry, { target: runtime as 'bun' | 'node' })]
+		? [aot(entry, { target: runtime as 'bun' | 'node', trim: true })]
 		: []
 })
 

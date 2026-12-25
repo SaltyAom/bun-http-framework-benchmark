@@ -1,0 +1,12 @@
+Linux seia 7.0.11-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 03 Jun 2026 22:05:15 +0000 x86_64 GNU/Linux
+1.5.0
+bombardier version unspecified linux/amd64
+deno 2.9.4 (stable, release, x86_64-unknown-linux-gnu)
+v8 15.0.245.2-rusty
+typescript 6.0.3
+v26.1.0
+Mode: full
+Per workload: 2s warmup, 3 × 10s timed
+RPS: unlimited
+Targets: bun/bun, bun/bun-web-standard, bun/effect, bun/elysia, bun/elysia-aot, bun/express, bun/fastify, bun/h3, bun/hono, deno/acorn, deno/deno, deno/deno-web-standard, deno/h3, deno/hono, deno/oak, node/adonis/index, node/effect, node/elysia, node/elysia-aot, node/express, node/fastify, node/h3, node/hapi, node/hono, node/hyper-express, node/koa, node/nest/index, node/ultimate-express
+Failed targets: none

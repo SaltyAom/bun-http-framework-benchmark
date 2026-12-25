@@ -1,0 +1,69 @@
+Bundle: 1.3 MB
+Startup: 100.0 ms
+Memory before: 143.1 MB
+
+Ping warmup
+bombardier --fasthttp -c 500 -d 2s -p r -o json http://127.0.0.1:3000/
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":2,"method":"GET","url":"http://127.0.0.1:3000/","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":21956291,"bytesWritten":5944498,"timeTakenSeconds":2.017116747,"req1xx":0,"req2xx":95879,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":10351.0257929265,"stddev":74628.54781101123,"max":1.986395e+06},"rps":{"mean":48084.49804409898,"stddev":7363.457036106931,"max":54310.14721397439,"percentiles":{"50":52111.086634,"75":53376.202220,"90":54052.845882,"95":54171.996539,"99":54239.282318}}}}
+
+Ping trial 1
+bombardier --fasthttp -c 500 -d 10s -p r -o json http://127.0.0.1:3000/
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":113063483,"bytesWritten":30611074,"timeTakenSeconds":10.009380739,"req1xx":0,"req2xx":493727,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":10107.558875653955,"stddev":22462.93715045301,"max":1.892626e+06},"rps":{"mean":49383.43062975034,"stddev":5620.66924480322,"max":55703.929912255306,"percentiles":{"50":51566.048913,"75":53262.295601,"90":54206.550862,"95":54618.805255,"99":54993.884680}}}}
+
+Ping trial 2
+bombardier --fasthttp -c 500 -d 10s -p r -o json http://127.0.0.1:3000/
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":115045478,"bytesWritten":31147684,"timeTakenSeconds":10.00977582,"req1xx":0,"req2xx":502382,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":9929.051532499174,"stddev":20571.306029795145,"max":1.784485e+06},"rps":{"mean":50345.18456786061,"stddev":5141.221084588181,"max":55323.98294660735,"percentiles":{"50":52254.216915,"75":53511.986685,"90":54404.861074,"95":54814.388777,"99":55089.893759}}}}
+
+Ping trial 3
+bombardier --fasthttp -c 500 -d 10s -p r -o json http://127.0.0.1:3000/
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":112388391,"bytesWritten":30428422,"timeTakenSeconds":10.010317426,"req1xx":0,"req2xx":490779,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":10157.26986280994,"stddev":25196.48252377999,"max":2.036035e+06},"rps":{"mean":49177.32740910911,"stddev":5991.180209536516,"max":55771.010228883024,"percentiles":{"50":52049.929733,"75":53540.046905,"90":54507.663778,"95":54782.464133,"99":55241.893252}}}}
+
+Query warmup
+bombardier --fasthttp -c 500 -d 2s -p r -o json 'http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample'
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":2,"method":"GET","url":"http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":20685834,"bytesWritten":8902764,"timeTakenSeconds":2.014865155,"req1xx":0,"req2xx":87282,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":11335.821578332303,"stddev":58898.01923694712,"max":1.967786e+06},"rps":{"mean":43893.965247614724,"stddev":6917.690694486843,"max":49863.37335673428,"percentiles":{"50":46859.219551,"75":47878.098164,"90":49021.711716,"95":49245.540816,"99":49580.264576}}}}
+
+Query trial 1
+bombardier --fasthttp -c 500 -d 10s -p r -o json 'http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample'
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":108134805,"bytesWritten":46539846,"timeTakenSeconds":10.011036024,"req1xx":0,"req2xx":456265,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":10910.673946062047,"stddev":26759.44352052624,"max":2.194067e+06},"rps":{"mean":45789.72639981349,"stddev":4706.358626424699,"max":50046.496745227836,"percentiles":{"50":47619.064275,"75":48501.185854,"90":49014.454363,"95":49241.466454,"99":49764.404307}}}}
+
+Query trial 2
+bombardier --fasthttp -c 500 -d 10s -p r -o json 'http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample'
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":105083430,"bytesWritten":45228126,"timeTakenSeconds":10.010359335,"req1xx":0,"req2xx":443390,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":11244.873470308306,"stddev":29218.273433975082,"max":2.502208e+06},"rps":{"mean":44437.36117967548,"stddev":4989.093616099673,"max":50047.1222904683,"percentiles":{"50":47092.864582,"75":48444.172166,"90":49215.954863,"95":49476.859673,"99":49947.402735}}}}
+
+Query trial 3
+bombardier --fasthttp -c 500 -d 10s -p r -o json 'http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample'
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/id/42?source=bench&name=alice&tag=sample","body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":107356260,"bytesWritten":46204368,"timeTakenSeconds":10.010222298,"req1xx":0,"req2xx":452980,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":11000.176884189148,"stddev":25437.88890987658,"max":2.099035e+06},"rps":{"mean":45457.497397919404,"stddev":4780.62318615945,"max":50885.82320965379,"percentiles":{"50":47629.619286,"75":48449.416185,"90":49153.421078,"95":49517.714450,"99":49847.471721}}}}
+
+Body warmup
+bombardier --fasthttp -c 500 -d 2s -p r -o json -m POST -H Content-Type:application/json -f scripts/body.json http://127.0.0.1:3000/json
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":2,"method":"POST","url":"http://127.0.0.1:3000/json","headers":[{"key":"Content-Type","value":"application/json"}],"bodyFilePath":"scripts/body.json","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":19330512,"bytesWritten":10831104,"timeTakenSeconds":2.012603014,"req1xx":0,"req2xx":75216,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":13134.861758136567,"stddev":70105.55930642103,"max":1.9689e+06},"rps":{"mean":38007.8685648636,"stddev":5365.494958993777,"max":42943.93416929859,"percentiles":{"50":39386.149860,"75":41090.982584,"90":41804.983154,"95":42189.971444,"99":42628.714133}}}}
+
+Body trial 1
+bombardier --fasthttp -c 500 -d 10s -p r -o json -m POST -H Content-Type:application/json -f scripts/body.json http://127.0.0.1:3000/json
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"POST","url":"http://127.0.0.1:3000/json","headers":[{"key":"Content-Type","value":"application/json"}],"bodyFilePath":"scripts/body.json","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":95327982,"bytesWritten":53418240,"timeTakenSeconds":10.013664457,"req1xx":0,"req2xx":370926,"req3xx":0,"req4xx":0,"req5xx":0,"others":34,"errors":[{"description":"timeout","count":34}],"latency":{"mean":13449.233081733879,"stddev":32452.437564830172,"max":2.038276e+06},"rps":{"mean":37173.39471543395,"stddev":4461.699207423889,"max":42358.91019675988,"percentiles":{"50":38590.734365,"75":40989.838487,"90":41670.526902,"95":41848.598072,"99":42042.459685}}}}
+
+Body trial 2
+bombardier --fasthttp -c 500 -d 10s -p r -o json -m POST -H Content-Type:application/json -f scripts/body.json http://127.0.0.1:3000/json
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"POST","url":"http://127.0.0.1:3000/json","headers":[{"key":"Content-Type","value":"application/json"}],"bodyFilePath":"scripts/body.json","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":93571644,"bytesWritten":52437456,"timeTakenSeconds":10.01215629,"req1xx":0,"req2xx":364092,"req3xx":0,"req4xx":0,"req5xx":0,"others":57,"errors":[{"description":"timeout","count":57}],"latency":{"mean":13700.424309829219,"stddev":36608.79091627018,"max":2.042186e+06},"rps":{"mean":36456.49858745995,"stddev":4538.527139344028,"max":42006.34925969061,"percentiles":{"50":38268.629291,"75":40827.205208,"90":41490.090092,"95":41685.589072,"99":41886.724003}}}}
+
+Body trial 3
+bombardier --fasthttp -c 500 -d 10s -p r -o json -m POST -H Content-Type:application/json -f scripts/body.json http://127.0.0.1:3000/json
+{"spec":{"numberOfConnections":500,"testType":"timed","testDurationSeconds":10,"method":"POST","url":"http://127.0.0.1:3000/json","headers":[{"key":"Content-Type","value":"application/json"}],"bodyFilePath":"scripts/body.json","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":97078409,"bytesWritten":54400176,"timeTakenSeconds":10.013232058,"req1xx":0,"req2xx":377737,"req3xx":0,"req4xx":0,"req5xx":0,"others":42,"errors":[{"description":"timeout","count":42}],"latency":{"mean":13200.547452346478,"stddev":33312.07792496669,"max":2.005159e+06},"rps":{"mean":37740.18964587,"stddev":4395.115530599695,"max":42719.960901731334,"percentiles":{"50":38810.478829,"75":41182.497108,"90":41740.716865,"95":41918.509118,"99":42153.549329}}}}
+
+Video warmup
+bombardier --fasthttp -c 10 -d 2s -p r -o json -H Cache-Control:no-store -H 'If-None-Match:"benchmark-force-full-response"' http://127.0.0.1:3000/video
+{"spec":{"numberOfConnections":10,"testType":"timed","testDurationSeconds":2,"method":"GET","url":"http://127.0.0.1:3000/video","headers":[{"key":"Cache-Control","value":"no-store"},{"key":"If-None-Match","value":"\"benchmark-force-full-response\""}],"body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":9056222720,"bytesWritten":89600,"timeTakenSeconds":2.018438618,"req1xx":0,"req2xx":640,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":31521.5140625,"stddev":3705.7037165845923,"max":54388},"rps":{"mean":315.5442343213519,"stddev":165.30046711362505,"max":525.1400285886232,"percentiles":{"50":450.094295,"75":500.071710,"90":500.642825,"95":507.070592,"99":510.862051}}}}
+
+Video trial 1
+bombardier --fasthttp -c 10 -d 10s -p r -o json -H Cache-Control:no-store -H 'If-None-Match:"benchmark-force-full-response"' http://127.0.0.1:3000/video
+{"spec":{"numberOfConnections":10,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/video","headers":[{"key":"Cache-Control","value":"no-store"},{"key":"If-None-Match","value":"\"benchmark-force-full-response\""}],"body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":47120658840,"bytesWritten":466200,"timeTakenSeconds":10.025874521,"req1xx":0,"req2xx":3330,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":30103.36156156156,"stddev":2030.469692016245,"max":49976},"rps":{"mean":331.97012448671313,"stddev":138.9064131686315,"max":524.9768222732966,"percentiles":{"50":499.549406,"75":500.028302,"90":500.226102,"95":504.155324,"99":516.927408}}}}
+
+Video trial 2
+bombardier --fasthttp -c 10 -d 10s -p r -o json -H Cache-Control:no-store -H 'If-None-Match:"benchmark-force-full-response"' http://127.0.0.1:3000/video
+{"spec":{"numberOfConnections":10,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/video","headers":[{"key":"Cache-Control","value":"no-store"},{"key":"If-None-Match","value":"\"benchmark-force-full-response\""}],"body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":47262162320,"bytesWritten":467600,"timeTakenSeconds":10.022089457,"req1xx":0,"req2xx":3340,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":30001.41017964072,"stddev":1781.2364254473175,"max":44183},"rps":{"mean":333.51963181966687,"stddev":139.53680094312753,"max":533.0887095862784,"percentiles":{"50":499.777474,"75":500.066184,"90":500.276102,"95":502.929995,"99":516.662735}}}}
+
+Video trial 3
+bombardier --fasthttp -c 10 -d 10s -p r -o json -H Cache-Control:no-store -H 'If-None-Match:"benchmark-force-full-response"' http://127.0.0.1:3000/video
+{"spec":{"numberOfConnections":10,"testType":"timed","testDurationSeconds":10,"method":"GET","url":"http://127.0.0.1:3000/video","headers":[{"key":"Cache-Control","value":"no-store"},{"key":"If-None-Match","value":"\"benchmark-force-full-response\""}],"body":"","stream":false,"timeoutSeconds":2,"client":"fasthttp"},"result":{"bytesRead":46837651880,"bytesWritten":463400,"timeTakenSeconds":10.013199019,"req1xx":0,"req2xx":3310,"req3xx":0,"req4xx":0,"req5xx":0,"others":0,"latency":{"mean":30235.532628398792,"stddev":1700.6004795142153,"max":41655},"rps":{"mean":330.3948697271668,"stddev":152.06024846619437,"max":613.6770448455546,"percentiles":{"50":491.286445,"75":500.015300,"90":500.184018,"95":500.671877,"99":514.176198}}}}
+
+Memory after: 218.4 MB

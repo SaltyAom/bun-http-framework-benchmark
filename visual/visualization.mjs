@@ -63,7 +63,8 @@ function createLogo(framework) {
 	return icon
 }
 
-export const metrics = ['Average', 'Ping', 'Query', 'Body', 'Video']
+const workloadMetrics = ['Ping', 'Query', 'Body', 'Video']
+export const metrics = ['Average', 'Geomean', ...workloadMetrics]
 const storageKey = 'bun-http-benchmark:visual-options'
 
 export function visualOptions(rows, saved, reducedMotion = false) {
@@ -98,7 +99,9 @@ export function visualOptions(rows, saved, reducedMotion = false) {
 					: row.runtime === preset)
 	)
 	return {
-		metric: metrics.includes(saved.metric) ? saved.metric : 'Ping',
+		metric: saved.metric === 'Average' || saved.metric === 'Geomean'
+			? (Object.hasOwn(rows[0]?.throughput ?? {}, 'Geomean') ? 'Geomean' : 'Average')
+			: workloadMetrics.includes(saved.metric) ? saved.metric : 'Ping',
 		memorySort: ['before', 'after', 'name'].includes(saved.memorySort)
 			? saved.memorySort
 			: 'after',
@@ -135,9 +138,11 @@ export function parseResults(markdown) {
 	)
 	if (headerIndex < 0) throw new Error('Missing results table')
 	const headers = cells(lines[headerIndex])
+	const overallMetrics = ['Average', 'Geomean'].filter((name) => headers.includes(name))
 	if (
 		new Set(headers).size !== headers.length ||
-		['Framework', 'Runtime', ...metrics].some(
+		overallMetrics.length !== 1 ||
+		['Framework', 'Runtime', ...workloadMetrics].some(
 			(header) => !headers.includes(header)
 		)
 	)
@@ -166,7 +171,7 @@ export function parseResults(markdown) {
 		identities.add(identity)
 		const throughput = {}
 		const display = {}
-		for (const metric of metrics) {
+		for (const metric of [...overallMetrics, ...workloadMetrics]) {
 			const text = record[metric]
 			if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text))
 				throw new Error(
@@ -279,6 +284,11 @@ async function mount() {
 		if (!response.ok)
 			throw new Error(`Results request failed (${response.status})`)
 		const rows = parseResults(await response.text())
+		const overall = metric.querySelector('option[value="Average"]')
+		if (Object.hasOwn(rows[0].throughput, 'Geomean')) {
+			overall.value = 'Geomean'
+			overall.textContent = 'Geometric mean'
+		}
 		const scale = memoryScale(rows)
 		memoryGroups.style.setProperty(
 			'--grid-step',

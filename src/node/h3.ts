@@ -23,7 +23,7 @@ app.get(
 app.get(
 	'/id/:id',
 	((event) => {
-		const name = event.url.searchParams.get('name') 
+		const name = event.url.searchParams.get('name') ?? ''
 		event.res.headers.set('x-powered-by', 'benchmark')
 		return `${event.context.params?.id} ${name}`
 	}))

@@ -5,19 +5,20 @@ const { extraRoutes } = require('../extra-routes.mjs')
 const init = async () => {
 	const server = Hapi.server({
 		port: 3000,
-		host: "localhost"
+		host: "127.0.0.1"
 	})
 
 	for (const route of extraRoutes) {
-		server.route({ method: 'GET', path: route, handler: () => 'ok' })
-		server.route({ method: 'POST', path: `${route}/submit`, handler: () => 'ok' })
+		const path = route.replace(/:([^/]+)/g, '{$1}')
+		server.route({ method: 'GET', path, handler: () => 'ok' })
+		server.route({ method: 'POST', path: `${path}/submit`, handler: () => 'ok' })
 	}
 
 	server.route([
 		{
 			method: "GET",
 			path: "/",
-			handler: (request, h) => "Hi"
+			handler: (_request, h) => h.response("Hi").type("text/plain")
 		},
 		{
 			method: 'GET',
@@ -33,10 +34,10 @@ const init = async () => {
 		{
 			method: "GET",
 			path: "/id/{id}",
-			handler: (request, h) => {
-				response.header("x-powered-by", "benchmark")
-				return h.response(`${request.params.id} ${request.query.name}`)
-			}
+			handler: (request, h) =>
+				h.response(`${request.params.id} ${request.query.name ?? ''}`)
+					.type('text/plain')
+					.header('x-powered-by', 'benchmark')
 		}
 	])
 

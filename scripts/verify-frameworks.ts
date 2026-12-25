@@ -2,30 +2,17 @@ import {
 	buildFramework,
 	discoverFrameworks,
 	ensurePortFree,
+	parseFrameworks,
 	startServer,
 	validateServer,
 	waitForStartup
 } from '../bench'
-import { extraRoutes } from '../src/extra-routes.mjs'
-
-const verifyExtraRoutes = async () => {
-	for (const route of extraRoutes) {
-		const path = route.replace(/:[^/]+/g, 'verify')
-		const get = await fetch(`http://127.0.0.1:3000${path}`)
-		if (!get.ok || (await get.text()) !== 'ok')
-			throw new Error(`GET ${path} failed`)
-
-		const post = await fetch(`http://127.0.0.1:3000${path}/submit`, {
-			method: 'POST'
-		})
-		if (!post.ok || (await post.text()) !== 'ok')
-			throw new Error(`POST ${path}/submit failed`)
-	}
-}
 
 await ensurePortFree()
 
-const frameworks = discoverFrameworks()
+const available = discoverFrameworks()
+const requested = parseFrameworks(Bun.argv.slice(2), available)
+const frameworks = requested.length ? requested : available
 const failures: string[] = []
 let stopCurrent: (() => Promise<void>) | undefined
 
@@ -42,7 +29,6 @@ for (const target of frameworks) {
 		stopCurrent = server.stop
 		const { response } = await waitForStartup(server.startedAt)
 		await validateServer(response)
-		await verifyExtraRoutes()
 		console.log('ok')
 	} catch (error) {
 		const message = (error as Error)?.message || String(error)

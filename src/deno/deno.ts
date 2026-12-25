@@ -20,7 +20,7 @@ function toResponse(json: unknown) {
 Deno.serve({ port: 3000 }, (req) => {
 	const url = req.url
 
-	const pathIndex = url.indexOf('/', 12) + 1
+	const pathIndex = url.indexOf('/', url.indexOf('://') + 3) + 1
 	const queryIndex = url.indexOf('?', pathIndex)
 	const path =
 		queryIndex === -1
@@ -48,22 +48,13 @@ Deno.serve({ port: 3000 }, (req) => {
 				path.charCodeAt(2) === 47 &&
 				req.method === 'GET'
 			) {
-				// Shouldn't include a slash and should have query
-				if (queryIndex === -1 || path.indexOf('/', 3) !== -1)
-					return notFound
+				const id = path.slice(3)
+				if (!id || id.includes('/')) return notFound
 
-				const nameQueryIdx = url.indexOf('name=', queryIndex + 1)
-				if (nameQueryIdx === -1) return notFound
-
-				const nameQueryEndIdx = url.indexOf('&', nameQueryIdx + 1)
-				return new Response(
-					`${path.substring(3, queryIndex)} ${
-						nameQueryEndIdx === -1
-							? url.substring(nameQueryIdx + 5)
-							: url.substring(nameQueryIdx + 5, nameQueryEndIdx)
-					}`,
-					queryHeaders
-				)
+				const name = queryIndex === -1
+					? ''
+					: new URLSearchParams(url.slice(queryIndex + 1)).get('name') ?? ''
+				return new Response(`${id} ${name}`, queryHeaders)
 			}
 
 			return notFound

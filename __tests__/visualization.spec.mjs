@@ -21,6 +21,12 @@ describe('result data', () => {
 		expect(row.display.Average).toBe('1,234.567')
 	})
 
+	test('uses the geometric mean column for new reports', () => {
+		const [row] = parseResults(table().replace('Average', 'Geomean'))
+		expect(row.throughput.Geomean).toBe(1234.567)
+		expect(visualOptions([row], { metric: 'Average' }).metric).toBe('Geomean')
+	})
+
 	test('keeps the same framework on different runtimes', () => {
 		const rows = parseResults(table('| bun | hono | 10 | 20 | 30 | 40 | 50 |\n| node | hono | 5 | 10 | 15 | 20 | 25 |'))
 		expect(rows.map((row) => `${row.runtime}/${row.framework}`)).toEqual(['bun/hono', 'node/hono'])

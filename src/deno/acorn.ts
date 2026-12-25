@@ -14,7 +14,7 @@ app.get('/video', async () =>
 	})
 )
 app.get('/id/:id', async (ctx) => {
-	return new Response(`${ctx.params.id} ${(await ctx.queryParams())?.name}`, {
+	return new Response(`${ctx.params.id} ${(await ctx.queryParams())?.name ?? ''}`, {
 		headers: {
 			'x-powered-by': 'benchmark'
 		}
@@ -22,4 +22,11 @@ app.get('/id/:id', async (ctx) => {
 })
 app.post('/json', (ctx) => ctx.body())
 
-app.listen({ port: 3000 })
+// Use Deno's HTTP server so Acorn's Fetch responses retain their status codes.
+const executionContext = {
+	waitUntil(promise: Promise<unknown>) {
+		void promise.catch(console.error)
+	},
+	passThroughOnException() {}
+}
+Deno.serve({ port: 3000 }, (request) => app.fetch(request, {}, executionContext))

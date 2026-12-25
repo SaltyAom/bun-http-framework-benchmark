@@ -1,74 +1,61 @@
-import { describe, it, expect, beforeEach, beforeAll, afterAll } from 'bun:test'
-import { readdirSync } from 'fs'
-import { resolve } from 'path'
+import { expect, test } from 'bun:test'
+import { validateServer } from '../bench'
+import { matchesExtraPostRoute, matchesExtraRoute } from '../src/extra-routes.mjs'
 
-import { spawn, type Subprocess } from 'bun'
+const video = Bun.file('public/kyuukurarin.mp4', { type: 'video/mp4' })
 
-const startup = (ms = 5000) => new Promise((resolve) => setTimeout(resolve, ms))
+test.each([
+	['valid responses', undefined, undefined],
+	['successful response for an unknown route', 'missing', 'Expected 404'],
+	['hardcoded query', 'query', 'Unexpected body'],
+	['raw JSON echo', 'body', 'Echoed the raw request'],
+	['partial video', 'video', 'Expected 200'],
+	['missing background routes', 'background', 'Expected 2xx']
+])('validates %s', async (_label, broken, error) => {
+	const server = Bun.serve({
+		hostname: '127.0.0.1',
+		port: 0,
+		routes: {
+			'/': { GET: new Response('Hi') },
+			'/id/:id': {
+				GET(request) {
+					const name = new URL(request.url).searchParams.get('name') ?? ''
+					return new Response(
+						broken === 'query' ? '1 bun' : `${request.params.id} ${name}`,
+						{ headers: { 'X-Powered-By': 'benchmark' } }
+					)
+				}
+			},
+			'/json': {
+				async POST(request) {
+					return broken === 'body'
+						? new Response(await request.text(), {
+							headers: { 'Content-Type': 'application/json' }
+						})
+						: Response.json(await request.json())
+				}
+			},
+			'/video': {
+				GET() {
+					return new Response(video, { status: broken === 'video' ? 206 : 200 })
+				}
+			}
+		},
+		fetch(request) {
+			const { pathname } = new URL(request.url)
+			if (broken !== 'background' &&
+				(request.method === 'GET' && matchesExtraRoute(pathname) ||
+				request.method === 'POST' && matchesExtraPostRoute(pathname)))
+				return new Response('ok')
+			return new Response(null, { status: broken === 'missing' ? 200 : 404 })
+		}
+	})
 
-const blacklists = ['bunrest', 'colston', 'fastify']
-
-const frameworks = readdirSync(resolve('src'))
-    .filter((a) => a.endsWith('.ts') || !a.includes('.'))
-    .map((a) => (a.includes('.') ? a.replace('.ts', '') : `${a}/index`))
-    .filter((a) => !blacklists.includes(a))
-
-// ? Not usable atm (bun 0.2.2)
-// ! Blocking on: https://github.com/oven-sh/bun/issues/1462
-describe('correctness', async () => {
-    for (const framework of ['kingworld']) {
-        const server = Bun.spawn({
-            cmd: ['bun', `src/${framework}.ts`],
-            env: {
-                ENV: 'production'
-            }
-        })
-
-        await startup(100)
-
-        let ops: Promise<void>[] = []
-
-        const wrap = (
-            executor: (
-                resolve: (value: void) => void | Promise<void>
-            ) => Promise<void>
-        ): void => {
-            ops.push(new Promise(executor))
-        }
-
-        it('[GET /]: return hi in plain/text', () => {
-            wrap(async (resolve) => {
-                const res = await fetch('http://localhost:3000/')
-                expect(await res.text()).toBe('Hi')
-
-                resolve()
-            })
-        })
-
-        it('[GET /id/:id]: set header and return params and query', async () => {
-            const res = await fetch('http://localhost:3000/id/1?name=bun')
-
-            expect(res.headers.get('x-powered-by')).toBe('benchmark')
-            expect(await res.text()).toBe('1 bun')
-        })
-
-        it('[POST /json]: mirror json result', () =>
-            wrap(async () => {
-                const body = JSON.stringify({
-                    hello: 'world'
-                })
-
-                const res = await fetch('http://localhost:3000/json', {
-                    method: 'POST',
-                    body,
-                    headers: {
-                        'content-type': 'application/json',
-                        'content-length': body.length.toString()
-                    }
-                })
-
-                expect(res.headers.get('content-type')).toBe('application/json')
-                expect(await res.text()).toBe(body)
-            }))
-    }
+	try {
+		const result = validateServer(await fetch(server.url), server.url)
+		if (error) await expect(result).rejects.toThrow(error)
+		else await result
+	} finally {
+		await server.stop(true)
+	}
 })

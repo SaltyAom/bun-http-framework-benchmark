@@ -14,7 +14,7 @@ server.get("/", () => "Hi")
   })
   .get("/id/:id", (req, res) => {
     res.header("x-powered-by", "benchmark")
-    return `${req.params.id} ${req.query.name}`
+    return `${req.params.id} ${req.query.name ?? ''}`
   })
   .post("/json", (req, _res) => req.body)
 

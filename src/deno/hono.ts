@@ -19,7 +19,7 @@ app.get('/', (c) => c.text('Hi'))
 
 		c.header('x-powered-by', 'benchmark')
 
-		return c.text(`${id} ${name}`)
+		return c.text(`${id} ${name ?? ''}`)
 	})
 
 Deno.serve(
