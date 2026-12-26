@@ -37,6 +37,8 @@ Hyper is fast. In minimal mode it performs about the same as Elysia v2. The publ
 - **Hyper minimal vs Elysia v2:** a tie. The ranges overlap in every test.
 - **Hyper default vs Elysia v2 (AOT plugin):** 22% slower on plaintext and 18% on JSON, with no overlap. Params (-8%) and POST (+1%) overlap.
 
+The two Elysia builds run at the same speed. The 2-5% between them is noise ([details](./08-elysia-aot-plugin.md)).
+
 The load client matters here. With Hyper's own client and 30-second runs, minimal mode was ahead of Elysia v2 by 5% on JSON and 4% on POST ([details](./02-short-runs.md)). Neither result shows a clear winner.
 
 ## What the benchmark gets right
@@ -65,6 +67,7 @@ bun scripts/counting.ts   # issue 1, 10 seconds
 bun scripts/duration.ts   # issues 2 and 3, 20 minutes
 bun scripts/client.ts     # issue 4, 2 minutes
 bun scripts/latency.ts    # issue 5, 1 minute
+bun scripts/aot.ts        # issue 8, 4 minutes
 bun scripts/wiring.ts     # issue 10, 1 minute
 bun scripts/corrected.ts  # results above, 9 minutes
 ```
