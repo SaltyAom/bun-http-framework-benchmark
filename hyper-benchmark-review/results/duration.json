@@ -1,0 +1,614 @@
+{
+	"date": "2026-12-26",
+	"bun": "1.5.0",
+	"platform": "linux/x64",
+	"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+	"cores": 4,
+	"hyperCommit": "ee967594bdb1fb13c5b4a8e075063560d5436725",
+	"connections": 64,
+	"passes": {
+		"2": 8,
+		"30": 3
+	},
+	"tests": {
+		"plaintext": 16,
+		"json": 1,
+		"post": 1
+	},
+	"rows": [
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 197735
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 168395
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 98914
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 204734
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 169417
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 104548
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 197573
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 170689
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 104406
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 200092
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 162581
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 98770
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 195241
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 154582
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 105814
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 195849
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 164980
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 96027
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 193472
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 152797
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 100475
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 112106
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 135693
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 85346
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 205436
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 141200
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 87891
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 182657
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 167062
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 98472
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 197828
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 164435
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 102907
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 202837
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 164785
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 105988
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 185447
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 159328
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 100163
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 195763
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 175949
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 101948
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 115554
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 137571
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 87035
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 116085
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 135166
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 89056
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 116605
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 134790
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 86486
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 191233
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 162266
+		},
+		{
+			"seconds": 30,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 100593
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 194041
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 173712
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 103857
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 197815
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 170973
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 104396
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 112068
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 131957
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 81556
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 197682
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 160265
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 98530
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 114897
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 135739
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 89942
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 205835
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 161631
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 105211
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 115934
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 132430
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 91323
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 117909
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 137734
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 90975
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 115049
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 132067
+		},
+		{
+			"seconds": 30,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 88483
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 113001
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 136782
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 101772
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 188640
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 162727
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 95310
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 64596
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 133247
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 86478
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 190561
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 171907
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 99880
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 113263
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 128448
+		},
+		{
+			"seconds": 2,
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 87077
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 195518
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 160912
+		},
+		{
+			"seconds": 2,
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 103674
+		}
+	]
+}

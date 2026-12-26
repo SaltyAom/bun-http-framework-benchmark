@@ -1,0 +1,78 @@
+diff --git a/tools/bench-techempower.ts b/tools/bench-techempower.ts
+index 49ddbfe..5bae333 100644
+--- a/tools/bench-techempower.ts
++++ b/tools/bench-techempower.ts
+@@ -635,7 +635,7 @@ console.log("READY:" + server.server!.port)
+     `
+ import { Elysia } from "elysia"
+ const PORT = Number(process.env.PORT ?? 0)
+-const server = new Elysia()
++export const app = new Elysia()
+   .get("/plaintext", () => "Hello, World!")
+   .get("/json", () => ({ message: "Hello, World!" }))
+   .get("/users/:id", ({ params, query }) => ({ id: params.id, name: query.name }))
+@@ -643,8 +643,11 @@ const server = new Elysia()
+     const b = body as { name?: string; role?: string }
+     return { ok: true, name: b.name, role: b.role }
+   })
+-  .listen({ port: PORT, hostname: "127.0.0.1" })
+-console.log("READY:" + server.server!.port)
++// The AOT plugin imports this file during the build, so only listen when run directly.
++if (import.meta.main) {
++  app.listen({ port: PORT, hostname: "127.0.0.1" })
++  console.log("READY:" + app.server!.port)
++}
+ `,
+   )
+   const elysiaV2Hello = join(elysiaV2Dir, "elysia-v2.hello.ts")
+@@ -653,11 +656,37 @@ console.log("READY:" + server.server!.port)
+     `import { Elysia } from "elysia"\nexport default new Elysia().get("/", () => "Hello, World!")\n`,
+   )
+   const elysiaV2Bin = join(BINS_DIR, "elysia-v2-aot")
+-  console.log("Compiling Elysia v2 RC with Bun 1.5 AOT (`bun compile --production --trim`)...")
+-  const elysiaV2Compile = Bun.spawn(
+-    ["bun", "compile", "--production", "--trim", `--outfile=${elysiaV2Bin}`, elysiaV2File],
+-    { stdout: "pipe", stderr: "pipe" },
++  const elysiaV2Bundle = join(BINS_DIR, "elysia-v2.bundle.js")
++  const elysiaV2Build = join(elysiaV2Dir, "build.ts")
++  // Elysia 2 docs, "Compile to binary": the AOT plugin only runs through Bun.build.
++  await writeFile(
++    elysiaV2Build,
++    `
++import { aot } from "elysia/plugin/aot/bun"
++const server = await Bun.build({
++  entrypoints: [${JSON.stringify(elysiaV2File)}],
++  compile: { outfile: ${JSON.stringify(elysiaV2Bin)}, aot: true, trim: true },
++  minify: { whitespace: true, syntax: true },
++  target: "bun",
++  plugins: [aot(${JSON.stringify(elysiaV2File)}, { target: "bun" })],
++})
++const hello = await Bun.build({
++  entrypoints: [${JSON.stringify(elysiaV2Hello)}],
++  minify: true,
++  target: "bun",
++  plugins: [aot(${JSON.stringify(elysiaV2Hello)}, { target: "bun" })],
++})
++if (!server.success || !hello.success) process.exit(1)
++await Bun.write(${JSON.stringify(elysiaV2Bundle)}, hello.outputs[0]!)
++process.exit(0)
++`,
+   )
++  console.log("Compiling Elysia v2 RC with its AOT plugin...")
++  const elysiaV2Compile = Bun.spawn(["bun", "run", elysiaV2Build], {
++    cwd: elysiaV2Dir,
++    stdout: "pipe",
++    stderr: "pipe",
++  })
+   if ((await elysiaV2Compile.exited) !== 0) {
+     throw new Error(
+       `bun compile elysia-v2 failed:\n${await new Response(elysiaV2Compile.stderr).text()}`,
+@@ -903,7 +932,7 @@ export const start = () => NestFactory.create(M, { logger: false })
+   ] = await Promise.all([
+     measureBundleKb("hyper-aot", hyperHello, "bun"),
+     measureBundleKb("hyper-default", hyperDefaultHello, "bun"),
+-    measureBundleKb("elysia-v2", elysiaV2Hello, "bun"),
++    stat(elysiaV2Bundle).then((info) => Math.round((info.size / 1024) * 10) / 10),
+     measureBundleKb("elysia", elysiaHello, "bun"),
+     measureBundleKb("hono", honoHello, "bun"),
+     measureBundleKb("h3", h3Hello, "bun"),

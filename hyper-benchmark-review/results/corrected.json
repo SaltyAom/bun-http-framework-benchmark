@@ -1,0 +1,735 @@
+{
+	"date": "2026-12-26",
+	"bun": "1.5.0",
+	"platform": "linux/x64",
+	"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+	"cores": 4,
+	"hyperCommit": "ee967594bdb1fb13c5b4a8e075063560d5436725",
+	"connections": 64,
+	"trials": 5,
+	"seconds": 5,
+	"rows": [
+		{
+			"target": "elysia-published",
+			"test": "params",
+			"rps": 183022,
+			"requests": 914780,
+			"p50Ms": 0.309,
+			"p99Ms": 0.899
+		},
+		{
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 132414,
+			"requests": 662059,
+			"p50Ms": 0.444,
+			"p99Ms": 1.124
+		},
+		{
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 184986,
+			"requests": 922543,
+			"p50Ms": 0.302,
+			"p99Ms": 1.013
+		},
+		{
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 178402,
+			"requests": 891928,
+			"p50Ms": 0.316,
+			"p99Ms": 1.007
+		},
+		{
+			"target": "elysia-aot",
+			"test": "json",
+			"rps": 192959,
+			"requests": 964877,
+			"p50Ms": 0.293,
+			"p99Ms": 0.918
+		},
+		{
+			"target": "elysia-aot",
+			"test": "post",
+			"rps": 118140,
+			"requests": 590244,
+			"p50Ms": 0.49,
+			"p99Ms": 1.288
+		},
+		{
+			"target": "elysia-aot",
+			"test": "params",
+			"rps": 169531,
+			"requests": 847592,
+			"p50Ms": 0.339,
+			"p99Ms": 0.995
+		},
+		{
+			"target": "elysia-aot",
+			"test": "plaintext",
+			"rps": 205672,
+			"requests": 1026462,
+			"p50Ms": 0.272,
+			"p99Ms": 0.892
+		},
+		{
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 114984,
+			"requests": 574947,
+			"p50Ms": 0.515,
+			"p99Ms": 1.228
+		},
+		{
+			"target": "hyper-default",
+			"test": "params",
+			"rps": 151026,
+			"requests": 755101,
+			"p50Ms": 0.385,
+			"p99Ms": 1.033
+		},
+		{
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 163066,
+			"requests": 812720,
+			"p50Ms": 0.357,
+			"p99Ms": 0.973
+		},
+		{
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 161896,
+			"requests": 808594,
+			"p50Ms": 0.364,
+			"p99Ms": 0.963
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "params",
+			"rps": 160892,
+			"requests": 804791,
+			"p50Ms": 0.353,
+			"p99Ms": 1.084
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 193332,
+			"requests": 966509,
+			"p50Ms": 0.292,
+			"p99Ms": 0.918
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 212814,
+			"requests": 1063861,
+			"p50Ms": 0.264,
+			"p99Ms": 0.84
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 133217,
+			"requests": 663489,
+			"p50Ms": 0.408,
+			"p99Ms": 1.421
+		},
+		{
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 174758,
+			"requests": 873716,
+			"p50Ms": 0.326,
+			"p99Ms": 0.916
+		},
+		{
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 177442,
+			"requests": 887553,
+			"p50Ms": 0.32,
+			"p99Ms": 0.889
+		},
+		{
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 139245,
+			"requests": 695914,
+			"p50Ms": 0.408,
+			"p99Ms": 1.04
+		},
+		{
+			"target": "hyper-default",
+			"test": "params",
+			"rps": 164390,
+			"requests": 821775,
+			"p50Ms": 0.341,
+			"p99Ms": 0.966
+		},
+		{
+			"target": "elysia-aot",
+			"test": "post",
+			"rps": 138322,
+			"requests": 691624,
+			"p50Ms": 0.418,
+			"p99Ms": 1.106
+		},
+		{
+			"target": "elysia-aot",
+			"test": "params",
+			"rps": 179584,
+			"requests": 896149,
+			"p50Ms": 0.314,
+			"p99Ms": 0.945
+		},
+		{
+			"target": "elysia-aot",
+			"test": "plaintext",
+			"rps": 224459,
+			"requests": 1122075,
+			"p50Ms": 0.246,
+			"p99Ms": 0.806
+		},
+		{
+			"target": "elysia-aot",
+			"test": "json",
+			"rps": 204869,
+			"requests": 1024138,
+			"p50Ms": 0.274,
+			"p99Ms": 0.851
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 140877,
+			"requests": 703467,
+			"p50Ms": 0.412,
+			"p99Ms": 1.069
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 213521,
+			"requests": 1067723,
+			"p50Ms": 0.262,
+			"p99Ms": 0.808
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "params",
+			"rps": 179756,
+			"requests": 899146,
+			"p50Ms": 0.318,
+			"p99Ms": 0.938
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 213662,
+			"requests": 1066418,
+			"p50Ms": 0.262,
+			"p99Ms": 0.846
+		},
+		{
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 128689,
+			"requests": 643473,
+			"p50Ms": 0.459,
+			"p99Ms": 1.159
+		},
+		{
+			"target": "elysia-published",
+			"test": "params",
+			"rps": 178207,
+			"requests": 891469,
+			"p50Ms": 0.319,
+			"p99Ms": 0.941
+		},
+		{
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 223158,
+			"requests": 1115450,
+			"p50Ms": 0.248,
+			"p99Ms": 0.809
+		},
+		{
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 199318,
+			"requests": 994828,
+			"p50Ms": 0.28,
+			"p99Ms": 0.901
+		},
+		{
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 169264,
+			"requests": 846363,
+			"p50Ms": 0.34,
+			"p99Ms": 0.975
+		},
+		{
+			"target": "hyper-default",
+			"test": "params",
+			"rps": 155575,
+			"requests": 778119,
+			"p50Ms": 0.368,
+			"p99Ms": 1.001
+		},
+		{
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 130283,
+			"requests": 649455,
+			"p50Ms": 0.443,
+			"p99Ms": 1.12
+		},
+		{
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 161829,
+			"requests": 809233,
+			"p50Ms": 0.359,
+			"p99Ms": 0.982
+		},
+		{
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 138293,
+			"requests": 691548,
+			"p50Ms": 0.415,
+			"p99Ms": 1.114
+		},
+		{
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 208785,
+			"requests": 1043960,
+			"p50Ms": 0.266,
+			"p99Ms": 0.892
+		},
+		{
+			"target": "elysia-published",
+			"test": "params",
+			"rps": 184703,
+			"requests": 923518,
+			"p50Ms": 0.303,
+			"p99Ms": 0.905
+		},
+		{
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 204435,
+			"requests": 1021206,
+			"p50Ms": 0.273,
+			"p99Ms": 0.882
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "params",
+			"rps": 184411,
+			"requests": 922032,
+			"p50Ms": 0.309,
+			"p99Ms": 0.898
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 141962,
+			"requests": 709306,
+			"p50Ms": 0.399,
+			"p99Ms": 1.09
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 213424,
+			"requests": 1066394,
+			"p50Ms": 0.264,
+			"p99Ms": 0.794
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 207989,
+			"requests": 1039708,
+			"p50Ms": 0.269,
+			"p99Ms": 0.882
+		},
+		{
+			"target": "elysia-aot",
+			"test": "post",
+			"rps": 136757,
+			"requests": 683861,
+			"p50Ms": 0.42,
+			"p99Ms": 1.121
+		},
+		{
+			"target": "elysia-aot",
+			"test": "plaintext",
+			"rps": 209760,
+			"requests": 1048645,
+			"p50Ms": 0.265,
+			"p99Ms": 0.868
+		},
+		{
+			"target": "elysia-aot",
+			"test": "json",
+			"rps": 197980,
+			"requests": 990633,
+			"p50Ms": 0.284,
+			"p99Ms": 0.902
+		},
+		{
+			"target": "elysia-aot",
+			"test": "params",
+			"rps": 162056,
+			"requests": 809212,
+			"p50Ms": 0.355,
+			"p99Ms": 1.043
+		},
+		{
+			"target": "elysia-aot",
+			"test": "post",
+			"rps": 125743,
+			"requests": 628213,
+			"p50Ms": 0.466,
+			"p99Ms": 1.24
+		},
+		{
+			"target": "elysia-aot",
+			"test": "params",
+			"rps": 174972,
+			"requests": 874599,
+			"p50Ms": 0.321,
+			"p99Ms": 0.992
+		},
+		{
+			"target": "elysia-aot",
+			"test": "json",
+			"rps": 205813,
+			"requests": 1028013,
+			"p50Ms": 0.27,
+			"p99Ms": 0.874
+		},
+		{
+			"target": "elysia-aot",
+			"test": "plaintext",
+			"rps": 222734,
+			"requests": 1113439,
+			"p50Ms": 0.246,
+			"p99Ms": 0.845
+		},
+		{
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 174549,
+			"requests": 872666,
+			"p50Ms": 0.323,
+			"p99Ms": 0.921
+		},
+		{
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 132632,
+			"requests": 661815,
+			"p50Ms": 0.426,
+			"p99Ms": 1.113
+		},
+		{
+			"target": "hyper-default",
+			"test": "params",
+			"rps": 157974,
+			"requests": 790055,
+			"p50Ms": 0.357,
+			"p99Ms": 1.018
+		},
+		{
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 162686,
+			"requests": 813370,
+			"p50Ms": 0.356,
+			"p99Ms": 1.011
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "params",
+			"rps": 170255,
+			"requests": 850780,
+			"p50Ms": 0.338,
+			"p99Ms": 0.986
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 137684,
+			"requests": 688459,
+			"p50Ms": 0.424,
+			"p99Ms": 1.088
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 204380,
+			"requests": 1021553,
+			"p50Ms": 0.274,
+			"p99Ms": 0.888
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 197983,
+			"requests": 989857,
+			"p50Ms": 0.286,
+			"p99Ms": 0.865
+		},
+		{
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 211814,
+			"requests": 1058591,
+			"p50Ms": 0.266,
+			"p99Ms": 0.797
+		},
+		{
+			"target": "elysia-published",
+			"test": "params",
+			"rps": 174905,
+			"requests": 874467,
+			"p50Ms": 0.33,
+			"p99Ms": 0.935
+		},
+		{
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 218244,
+			"requests": 1091103,
+			"p50Ms": 0.256,
+			"p99Ms": 0.831
+		},
+		{
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 143880,
+			"requests": 719464,
+			"p50Ms": 0.391,
+			"p99Ms": 1.1
+		},
+		{
+			"target": "elysia-published",
+			"test": "plaintext",
+			"rps": 225955,
+			"requests": 1127500,
+			"p50Ms": 0.246,
+			"p99Ms": 0.786
+		},
+		{
+			"target": "elysia-published",
+			"test": "json",
+			"rps": 202911,
+			"requests": 1014531,
+			"p50Ms": 0.277,
+			"p99Ms": 0.85
+		},
+		{
+			"target": "elysia-published",
+			"test": "post",
+			"rps": 130515,
+			"requests": 652548,
+			"p50Ms": 0.445,
+			"p99Ms": 1.235
+		},
+		{
+			"target": "elysia-published",
+			"test": "params",
+			"rps": 171646,
+			"requests": 857315,
+			"p50Ms": 0.332,
+			"p99Ms": 1.024
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "json",
+			"rps": 196379,
+			"requests": 981585,
+			"p50Ms": 0.289,
+			"p99Ms": 0.878
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "post",
+			"rps": 122770,
+			"requests": 613959,
+			"p50Ms": 0.475,
+			"p99Ms": 1.192
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "params",
+			"rps": 151749,
+			"requests": 757526,
+			"p50Ms": 0.376,
+			"p99Ms": 1.102
+		},
+		{
+			"target": "hyper-minimal",
+			"test": "plaintext",
+			"rps": 189238,
+			"requests": 944693,
+			"p50Ms": 0.294,
+			"p99Ms": 0.976
+		},
+		{
+			"target": "hyper-default",
+			"test": "post",
+			"rps": 113942,
+			"requests": 569523,
+			"p50Ms": 0.515,
+			"p99Ms": 1.303
+		},
+		{
+			"target": "hyper-default",
+			"test": "params",
+			"rps": 133023,
+			"requests": 665096,
+			"p50Ms": 0.435,
+			"p99Ms": 1.205
+		},
+		{
+			"target": "hyper-default",
+			"test": "plaintext",
+			"rps": 158318,
+			"requests": 790573,
+			"p50Ms": 0.367,
+			"p99Ms": 1.009
+		},
+		{
+			"target": "hyper-default",
+			"test": "json",
+			"rps": 144301,
+			"requests": 720425,
+			"p50Ms": 0.392,
+			"p99Ms": 1.201
+		},
+		{
+			"target": "elysia-aot",
+			"test": "params",
+			"rps": 162094,
+			"requests": 810505,
+			"p50Ms": 0.353,
+			"p99Ms": 1.073
+		},
+		{
+			"target": "elysia-aot",
+			"test": "json",
+			"rps": 183294,
+			"requests": 916455,
+			"p50Ms": 0.305,
+			"p99Ms": 0.99
+		},
+		{
+			"target": "elysia-aot",
+			"test": "post",
+			"rps": 129455,
+			"requests": 647315,
+			"p50Ms": 0.453,
+			"p99Ms": 1.176
+		},
+		{
+			"target": "elysia-aot",
+			"test": "plaintext",
+			"rps": 206694,
+			"requests": 1031993,
+			"p50Ms": 0.273,
+			"p99Ms": 0.865
+		}
+	],
+	"memory": [
+		{
+			"target": "elysia-published",
+			"rssMb": 28.28125
+		},
+		{
+			"target": "elysia-aot",
+			"rssMb": 27.66796875
+		},
+		{
+			"target": "hyper-default",
+			"rssMb": 25.4140625
+		},
+		{
+			"target": "hyper-minimal",
+			"rssMb": 26.03515625
+		},
+		{
+			"target": "hyper-default",
+			"rssMb": 25.58203125
+		},
+		{
+			"target": "elysia-aot",
+			"rssMb": 27.55859375
+		},
+		{
+			"target": "hyper-minimal",
+			"rssMb": 26.05078125
+		},
+		{
+			"target": "elysia-published",
+			"rssMb": 28.0703125
+		},
+		{
+			"target": "hyper-default",
+			"rssMb": 25.6640625
+		},
+		{
+			"target": "elysia-published",
+			"rssMb": 28.15234375
+		},
+		{
+			"target": "hyper-minimal",
+			"rssMb": 26.09375
+		},
+		{
+			"target": "elysia-aot",
+			"rssMb": 27.5390625
+		},
+		{
+			"target": "elysia-aot",
+			"rssMb": 27.65234375
+		},
+		{
+			"target": "hyper-default",
+			"rssMb": 25.63671875
+		},
+		{
+			"target": "hyper-minimal",
+			"rssMb": 26.10546875
+		},
+		{
+			"target": "elysia-published",
+			"rssMb": 27.98046875
+		},
+		{
+			"target": "elysia-published",
+			"rssMb": 28.30078125
+		},
+		{
+			"target": "hyper-minimal",
+			"rssMb": 26.125
+		},
+		{
+			"target": "hyper-default",
+			"rssMb": 25.2890625
+		},
+		{
+			"target": "elysia-aot",
+			"rssMb": 27.55078125
+		}
+	]
+}

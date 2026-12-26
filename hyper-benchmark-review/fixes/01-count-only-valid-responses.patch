@@ -1,0 +1,137 @@
+diff --git a/tools/bench-techempower.ts b/tools/bench-techempower.ts
+index a44939a..a0c9566 100644
+--- a/tools/bench-techempower.ts
++++ b/tools/bench-techempower.ts
+@@ -40,6 +40,7 @@ import { join, resolve } from "node:path"
+ // Load-generator child worker mode (self-invoked with TFB_LOAD_WORKER=1).
+ 
+ const CL_BYTES = new TextEncoder().encode("content-length:")
++const STATUS_200 = new TextEncoder().encode("200")
+ 
+ function findResponseEnd(data: Uint8Array, start: number, end: number): number {
+   let headerEnd = -1
+@@ -140,7 +141,13 @@ async function runLoadWorker(): Promise<void> {
+       },
+     }).catch(() => resolveProbe(-1))
+   })
+-  const expectedBatchBytes = expectedFrameBytes > 0 ? expectedFrameBytes * pipeline : -1
++
++  // Any failure invalidates the run: a partial number is worse than no number.
++  const fail = (reason: string): never => {
++    console.error(`invalid run: ${reason}`)
++    process.exit(1)
++  }
++  if (expectedFrameBytes <= 0) fail("probe response was not HTTP 200")
+ 
+   const runPhase = async (phaseMs: number): Promise<{ completed: number; elapsedSec: number }> => {
+     let completed = 0
+@@ -149,21 +156,14 @@ async function runLoadWorker(): Promise<void> {
+     const deadline = t0 + phaseMs
+     const sockets = new Set<import("bun").Socket<undefined>>()
+ 
+-    const hardStop = setTimeout(() => {
+-      running = false
+-      for (const s of sockets) {
+-        try {
+-          s.end()
+-        } catch {
+-          // ignore
+-        }
+-      }
+-    }, phaseMs + 600)
++    const hardStop = setTimeout(
++      () => fail(`${sockets.size} connections still waiting for a response`),
++      phaseMs + 600,
++    )
+ 
+     const spawnConn = (port: number) =>
+       new Promise<void>((resolveConn) => {
+-        let receivedBytes = 0
+-        let leftover: Uint8Array | null = null
++        let framePos = 0
+         let inFlight = 0
+         let sock: import("bun").Socket<undefined> | null = null
+         let done = false
+@@ -176,15 +176,14 @@ async function runLoadWorker(): Promise<void> {
+         const send = () => {
+           if (!running || !sock || performance.now() >= deadline) {
+             running = false
++            finish() // before end(), which can run the close handler synchronously
+             try {
+               sock?.end()
+             } catch {
+               // ignore
+             }
+-            finish()
+             return
+           }
+-          receivedBytes = 0
+           inFlight = pipeline
+           sock.write(batchBytes)
+         }
+@@ -198,39 +197,36 @@ async function runLoadWorker(): Promise<void> {
+               send()
+             },
+             data(_s, chunk) {
+-              if (expectedBatchBytes > 0) {
+-                receivedBytes += chunk.byteLength
+-                if (receivedBytes >= expectedBatchBytes) {
+-                  completed += pipeline
+-                  send()
++              // Every response has the probed size, so its status code sits at bytes 9-11.
++              // A response of another size moves the next frame and fails the same check.
++              let i = 0
++              while (i < chunk.byteLength) {
++                if (inFlight === 0) fail("received more bytes than expected")
++                for (let at = Math.max(framePos, 9); at < 12; at++) {
++                  const byte = chunk[i + at - framePos]
++                  if (byte !== undefined && byte !== STATUS_200[at - 9]) {
++                    fail("response was not HTTP 200 or changed size")
++                  }
++                }
++                const take = Math.min(expectedFrameBytes - framePos, chunk.byteLength - i)
++                framePos += take
++                i += take
++                if (framePos === expectedFrameBytes) {
++                  framePos = 0
++                  inFlight--
++                  completed++
+                 }
+-                return
+-              }
+-              let data: Uint8Array
+-              if (leftover === null) {
+-                data = chunk
+-              } else {
+-                data = new Uint8Array(leftover.length + chunk.length)
+-                data.set(leftover, 0)
+-                data.set(chunk, leftover.length)
+-                leftover = null
+-              }
+-              let offset = 0
+-              const len = data.length
+-              while (offset < len) {
+-                const msgEnd = findResponseEnd(data, offset, len)
+-                if (msgEnd === -1) break
+-                offset = msgEnd
+-                inFlight--
+-                completed++
+               }
+-              if (offset < len) leftover = data.slice(offset)
+-              if (inFlight <= 0) send()
++              if (inFlight === 0) send()
++            },
++            close() {
++              if (!done) fail("server closed a connection during the run")
++            },
++            error() {
++              fail("socket error during the run")
+             },
+-            close: finish,
+-            error: finish,
+           },
+-        }).catch(finish)
++        }).catch(() => fail("could not connect"))
+       })
+ 
+     const tasks: Promise<void>[] = []

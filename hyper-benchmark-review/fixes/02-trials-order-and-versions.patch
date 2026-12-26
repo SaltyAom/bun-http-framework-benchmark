@@ -1,0 +1,181 @@
+diff --git a/tools/bench-techempower.ts b/tools/bench-techempower.ts
+index a0c9566..49ddbfe 100644
+--- a/tools/bench-techempower.ts
++++ b/tools/bench-techempower.ts
+@@ -264,9 +264,9 @@ const SERVER_WORKERS = Number(
+ )
+ const LOAD_WORKERS = Number(process.env.TFB_LOAD_WORKERS ?? Math.max(1, CPU_CORES - SERVER_WORKERS))
+ const TOTAL_CONNS = Number(process.env.TFB_CONNS ?? 256)
+-const DURATION_MS = Number(process.env.TFB_DURATION_MS ?? 5000)
++const DURATION_MS = Number(process.env.TFB_DURATION_MS ?? 10_000)
+ const WARMUP_MS = Number(process.env.TFB_WARMUP_MS ?? 1200)
+-const TRIALS = Math.max(1, Number(process.env.TFB_TRIALS ?? 1))
++const TRIALS = Math.max(1, Number(process.env.TFB_TRIALS ?? 5))
+ const COOLDOWN_MS = Math.max(0, Number(process.env.TFB_COOLDOWN_MS ?? 3000))
+ const SCENARIO_COOLDOWN_MS = Math.max(0, Number(process.env.TFB_SCENARIO_COOLDOWN_MS ?? 750))
+ 
+@@ -1502,6 +1502,37 @@ async function verifyEndpoints(spec: FrameworkSpec, port: number): Promise<void>
+   }
+ }
+ 
++function shuffle<T>(items: readonly T[]): T[] {
++  const out = [...items]
++  for (let i = out.length - 1; i > 0; i--) {
++    const j = Math.floor(Math.random() * (i + 1))
++    ;[out[i], out[j]] = [out[j]!, out[i]!]
++  }
++  return out
++}
++
++/** Versions that were actually measured, read from disk rather than from the requested range. */
++async function readVersions(): Promise<Record<string, string>> {
++  const versions: Record<string, string> = {}
++  const packages: Record<string, string> = {
++    elysia: "node_modules/elysia",
++    "elysia-v2": "elysia-v2/node_modules/elysia",
++    hono: "node_modules/hono",
++    h3: "node_modules/h3",
++    fastify: "node_modules/fastify",
++    koa: "node_modules/koa",
++    express: "node_modules/express",
++    nest: "node_modules/@nestjs/core",
++  }
++  for (const [id, dir] of Object.entries(packages)) {
++    const file = join(DEPS_DIR, dir, "package.json")
++    if (await exists(file)) versions[id] = (await Bun.file(file).json()).version
++  }
++  const git = Bun.spawn(["git", "rev-parse", "HEAD"], { cwd: WORKSPACE, stdout: "pipe" })
++  versions.hyper = (await new Response(git.stdout).text()).trim()
++  return versions
++}
++
+ function median(values: readonly number[]): number {
+   const sorted = [...values].sort((a, b) => a - b)
+   const mid = Math.floor(sorted.length / 2)
+@@ -1555,6 +1586,8 @@ interface TfbResult {
+   readonly realWorldRps: number
+   readonly memoryMb: number
+   readonly bundleKb: number | null
++  /** Every trial, so readers can see the spread behind each median. */
++  readonly samples: Record<string, number[]>
+ }
+ 
+ async function main(): Promise<void> {
+@@ -1586,56 +1619,62 @@ async function main(): Promise<void> {
+     await Bun.sleep(COOLDOWN_MS)
+   }
+ 
+-  for (let specIdx = 0; specIdx < specs.length; specIdx++) {
+-    const spec = specs[specIdx]!
+-    if (specIdx > 0 && COOLDOWN_MS > 0) {
+-      await Bun.sleep(COOLDOWN_MS)
+-    }
+-    process.stdout.write(`Benchmarking ${spec.name} (${spec.runtime})... `)
+-    const { procs, ports } = await spawnWorkerPool(spec, SERVER_WORKERS)
+-    try {
+-      await verifyEndpoints(spec, ports[0]!)
+-      const plaintextTrials: number[] = []
+-      const jsonTrials: number[] = []
+-      const paramsTrials: number[] = []
+-      const postTrials: number[] = []
+-      for (let t = 0; t < TRIALS; t++) {
+-        plaintextTrials.push(await runDistributedLoad(ports, PLAINTEXT_REQ, 16))
+-        if (SCENARIO_COOLDOWN_MS > 0) await Bun.sleep(SCENARIO_COOLDOWN_MS)
+-        jsonTrials.push(await runDistributedLoad(ports, JSON_REQ, 1))
+-        if (SCENARIO_COOLDOWN_MS > 0) await Bun.sleep(SCENARIO_COOLDOWN_MS)
+-        paramsTrials.push(await runDistributedLoad(ports, PARAMS_QUERY_REQ, 1))
+-        if (SCENARIO_COOLDOWN_MS > 0) await Bun.sleep(SCENARIO_COOLDOWN_MS)
+-        postTrials.push(await runDistributedLoad(ports, JSON_POST_REQ, 1))
+-        if (t + 1 < TRIALS && SCENARIO_COOLDOWN_MS > 0) await Bun.sleep(SCENARIO_COOLDOWN_MS)
++  // One trial = every framework once, in a new random order, each in a fresh process.
++  const samples = new Map(
++    specs.map((spec) => [
++      spec.id,
++      {
++        plaintext: [] as number[],
++        json: [] as number[],
++        paramsQuery: [] as number[],
++        jsonPost: [] as number[],
++        memoryMb: [] as number[],
++      },
++    ]),
++  )
++  for (let trial = 1; trial <= TRIALS; trial++) {
++    for (const spec of shuffle(specs)) {
++      process.stdout.write(`[${trial}/${TRIALS}] ${spec.name} (${spec.runtime})... `)
++      const sample = samples.get(spec.id)!
++      const { procs, ports } = await spawnWorkerPool(spec, SERVER_WORKERS)
++      try {
++        await verifyEndpoints(spec, ports[0]!)
++        sample.plaintext.push(await runDistributedLoad(ports, PLAINTEXT_REQ, 16))
++        await Bun.sleep(SCENARIO_COOLDOWN_MS)
++        sample.json.push(await runDistributedLoad(ports, JSON_REQ, 1))
++        await Bun.sleep(SCENARIO_COOLDOWN_MS)
++        sample.paramsQuery.push(await runDistributedLoad(ports, PARAMS_QUERY_REQ, 1))
++        await Bun.sleep(SCENARIO_COOLDOWN_MS)
++        sample.jsonPost.push(await runDistributedLoad(ports, JSON_POST_REQ, 1))
++        sample.memoryMb.push(await measureRssMb(procs))
++        console.log(`JSON: ${sample.json.at(-1)!.toLocaleString()} req/s`)
++      } finally {
++        for (const p of procs) p.kill()
++        await Promise.all(procs.map((p) => p.exited))
+       }
+-      const plaintextRps = median(plaintextTrials)
+-      const jsonRps = median(jsonTrials)
+-      const paramsQueryRps = median(paramsTrials)
+-      const jsonPostRps = median(postTrials)
+-      const realWorldRps = Math.round((paramsQueryRps + jsonPostRps) / 2)
+-      const memoryMb = await measureRssMb(procs)
+-      results.push({
+-        id: spec.id,
+-        name: spec.name,
+-        runtime: spec.runtime,
+-        plaintextRps,
+-        jsonRps,
+-        paramsQueryRps,
+-        jsonPostRps,
+-        realWorldRps,
+-        memoryMb,
+-        bundleKb: spec.bundleKb,
+-      })
+-      console.log(
+-        `Plain: ${plaintextRps.toLocaleString()} | JSON: ${jsonRps.toLocaleString()} | Real: ${realWorldRps.toLocaleString()} req/s | RSS: ${memoryMb} MB | Bundle: ${spec.bundleKb !== null ? `${spec.bundleKb} KB` : "n/a"}`,
+-      )
+-    } finally {
+-      for (const p of procs) p.kill()
+-      await Promise.all(procs.map((p) => p.exited))
++      await Bun.sleep(COOLDOWN_MS)
+     }
+   }
+ 
++  for (const spec of specs) {
++    const sample = samples.get(spec.id)!
++    const paramsQueryRps = median(sample.paramsQuery)
++    const jsonPostRps = median(sample.jsonPost)
++    results.push({
++      id: spec.id,
++      name: spec.name,
++      runtime: spec.runtime,
++      plaintextRps: median(sample.plaintext),
++      jsonRps: median(sample.json),
++      paramsQueryRps,
++      jsonPostRps,
++      realWorldRps: Math.round((paramsQueryRps + jsonPostRps) / 2),
++      memoryMb: median(sample.memoryMb),
++      bundleKb: spec.bundleKb,
++      samples: sample,
++    })
++  }
++
+   // Sort & display summary
+   const byPlaintext = [...results].sort((a, b) => b.plaintextRps - a.plaintextRps)
+   const hyper = results.find((r) => r.id === "hyper-aot")!
+@@ -1709,6 +1748,8 @@ async function main(): Promise<void> {
+     loadWorkers: LOAD_WORKERS,
+     connections: TOTAL_CONNS,
+     durationMs: DURATION_MS,
++    trials: TRIALS,
++    versions: await readVersions(),
+     results,
+   }
+   const outFile = join(outDir, "techempower.json")

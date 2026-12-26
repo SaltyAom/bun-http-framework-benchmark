@@ -1,0 +1,70 @@
+diff --git a/README.md b/README.md
+index d5368c3..7a6f58c 100644
+--- a/README.md
++++ b/README.md
+@@ -61,16 +61,16 @@ Hyper compiles routes onto native `Bun.serve({ routes })` tables, supports HTTP/
+ 
+ Single worker, 64 concurrent connections, Apple M4, Bun 1.5.0 ([source](./apps/website/lib/benchmark-data.json), [runner](./tools/bench-techempower.ts)). Hyper runs in `MINIMAL_SECURITY` mode in this table (response security headers, method-override check, HSTS, and request timeouts disabled to match frameworks that don't enable them by default; run `bun run bench:tfb` locally to also measure `hyper-default`):
+ 
+-| Framework           | Runtime |         Plaintext |              JSON |         JSON POST | Params + POST avg |   Memory |
+-| ------------------- | ------- | ----------------: | ----------------: | ----------------: | ----------------: | -------: |
+-| **Hyper (minimal)** | Bun AOT | **511,875 req/s** | **310,063 req/s** | **215,484 req/s** | **249,492 req/s** |    32 MB |
+-| Hono                | Bun AOT |     406,430 req/s |     246,826 req/s |     186,647 req/s |     206,116 req/s |  30.7 MB |
+-| Elysia v2 RC        | Bun AOT |     402,964 req/s |     265,057 req/s |     163,083 req/s |     196,350 req/s |  34.8 MB |
+-| Elysia              | Bun AOT |     385,145 req/s |     253,445 req/s |     175,366 req/s |     206,331 req/s |  38.5 MB |
+-| h3                  | Bun AOT |     386,745 req/s |     233,551 req/s |     180,500 req/s |     199,811 req/s |  30.1 MB |
+-| Fastify             | Node 26 |     234,200 req/s |     163,987 req/s |     119,629 req/s |     141,790 req/s | 131.7 MB |
+-| Gin                 | Go      |     214,747 req/s |     155,839 req/s |     124,978 req/s |     134,931 req/s |  21.4 MB |
+-| Express             | Node 26 |     171,007 req/s |     107,302 req/s |      73,374 req/s |      86,055 req/s | 129.1 MB |
++| Framework       | Runtime | Plaintext (16 pipelined) |          JSON |     JSON POST | Params + POST avg |   Memory |
++| --------------- | ------- | -----------------------: | ------------: | ------------: | ----------------: | -------: |
++| Hyper (minimal) | Bun AOT |            516,347 req/s | 317,703 req/s | 219,780 req/s |     254,733 req/s |  30.2 MB |
++| Elysia v2 RC    | Bun AOT |            497,578 req/s | 314,564 req/s | 222,930 req/s |     253,200 req/s |  37.9 MB |
++| Elysia          | Bun AOT |            435,738 req/s | 299,610 req/s | 193,992 req/s |     227,633 req/s |  40.2 MB |
++| Hono            | Bun AOT |            425,397 req/s | 276,678 req/s | 200,469 req/s |     224,789 req/s |  32.2 MB |
++| h3              | Bun AOT |            346,420 req/s | 247,443 req/s | 197,995 req/s |     220,039 req/s |  31.6 MB |
++| Fastify         | Node 26 |            309,320 req/s | 171,173 req/s | 123,099 req/s |     148,741 req/s | 127.3 MB |
++| Gin             | Go      |            210,518 req/s | 159,626 req/s | 107,700 req/s |     114,516 req/s |  21.3 MB |
++| Express         | Node 26 |            177,411 req/s | 106,359 req/s |  79,040 req/s |      88,457 req/s | 123.4 MB |
+ 
+ ## What it includes
+ 
+diff --git a/apps/website/components/benchmark.tsx b/apps/website/components/benchmark.tsx
+index 18b91dc..d6371c3 100644
+--- a/apps/website/components/benchmark.tsx
++++ b/apps/website/components/benchmark.tsx
+@@ -33,7 +33,7 @@ interface SuiteMeta {
+ const SUITES: readonly SuiteMeta[] = [
+   {
+     id: "plaintext",
+-    label: "Plain text",
++    label: "Plain text (pipelined)",
+     heading: "Performance by default.",
+     unit: "req/s",
+     decimals: 0,
+diff --git a/apps/website/lib/benchmark-data.json b/apps/website/lib/benchmark-data.json
+index 7a328f1..a05a9b9 100644
+--- a/apps/website/lib/benchmark-data.json
++++ b/apps/website/lib/benchmark-data.json
+@@ -12,7 +12,7 @@
+   "results": [
+     {
+       "id": "hyper-aot",
+-      "name": "Hyper",
++      "name": "Hyper (minimal)",
+       "runtime": "Bun AOT",
+       "plaintextRps": 516347,
+       "jsonRps": 317703,
+diff --git a/apps/website/lib/benchmark-table.ts b/apps/website/lib/benchmark-table.ts
+index f037132..282ea2a 100644
+--- a/apps/website/lib/benchmark-table.ts
++++ b/apps/website/lib/benchmark-table.ts
+@@ -3,7 +3,7 @@ import data from "./benchmark-data.json"
+ export const BENCHMARK_COLUMNS = [
+   "Framework",
+   "Runtime",
+-  "Plain text (req/s)",
++  "Plain text, 16 pipelined (req/s)",
+   "JSON (req/s)",
+   "Params + query (req/s)",
+   "JSON POST (req/s)",

@@ -1,0 +1,19 @@
+diff --git a/tools/bench-suite.ts b/tools/bench-suite.ts
+index 155dc2a..ee7e13b 100644
+--- a/tools/bench-suite.ts
++++ b/tools/bench-suite.ts
+@@ -278,12 +278,8 @@ const e = new Elysia()
+     beforeHandle: [() => {}, () => {}],
+   })
+ 
+-const server = Bun.serve({
+-  port: PORT,
+-  hostname: "127.0.0.1",
+-  fetch: e.fetch,
+-})
+-console.log("READY:" + server.port)
++e.listen({ port: PORT, hostname: "127.0.0.1" })
++console.log("READY:" + e.server!.port)
+ `
+ 
+   const specs = [

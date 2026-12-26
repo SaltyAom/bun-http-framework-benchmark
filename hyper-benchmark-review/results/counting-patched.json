@@ -1,0 +1,67 @@
+{
+	"date": "2026-12-26",
+	"bun": "1.5.0",
+	"platform": "linux/x64",
+	"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+	"cores": 4,
+	"hyperCommit": "ee967594bdb1fb13c5b4a8e075063560d5436725",
+	"connections": 64,
+	"seconds": 2,
+	"results": [
+		{
+			"name": "Healthy server",
+			"sent": {
+				"ok": 628406,
+				"failed": 0
+			},
+			"rps": 314067,
+			"completed": 628404,
+			"exitCode": 0,
+			"stderr": ""
+		},
+		{
+			"name": "Every response is a 500",
+			"sent": {
+				"ok": 2,
+				"failed": 64
+			},
+			"rps": 0,
+			"completed": 0,
+			"exitCode": 1,
+			"stderr": "invalid run: response was not HTTP 200 or changed size"
+		},
+		{
+			"name": "Every response is a 500 with an empty body",
+			"sent": {
+				"ok": 2,
+				"failed": 64
+			},
+			"rps": 0,
+			"completed": 0,
+			"exitCode": 1,
+			"stderr": "invalid run: response was not HTTP 200 or changed size"
+		},
+		{
+			"name": "Every response is a 500, probe included",
+			"sent": {
+				"ok": 1,
+				"failed": 1
+			},
+			"rps": 0,
+			"completed": 0,
+			"exitCode": 1,
+			"stderr": "invalid run: probe response was not HTTP 200"
+		},
+		{
+			"name": "90% of connections dropped after 50 ms",
+			"sent": {
+				"ok": 15549,
+				"failed": 14
+			},
+			"rps": 0,
+			"completed": 0,
+			"exitCode": 1,
+			"stderr": "invalid run: server closed a connection during the run"
+		}
+	]
+}
