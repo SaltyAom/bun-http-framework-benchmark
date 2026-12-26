@@ -233,7 +233,9 @@ export const ensurePortFree = async () => {
 }
 
 const builtFile = (target: string) =>
-	`dist/${target}/index.${target === 'node/effect' ? 'mjs' : 'js'}`
+	target === 'bun/hamur/index'
+		? 'src/bun/hamur/.output/server/index.mjs'
+		: `dist/${target}/index.${target === 'node/effect' ? 'mjs' : 'js'}`
 
 export const startServer = (target: string, quiet = false) => {
 	let [runtime, framework, index] = target.split('/') as [

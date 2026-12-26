@@ -4,6 +4,15 @@ import { aot } from 'elysia/plugin/aot/bun'
 const target = Bun.argv[2]
 if (!target) throw new Error('Usage: bun scripts/build-framework.ts <runtime/framework>')
 
+if (target === 'bun/hamur/index') {
+	const build = Bun.spawn({
+		cmd: ['bun', 'run', 'hamur', 'build', 'src/bun/hamur', '--preset', 'bun'],
+		stdout: 'ignore',
+		stderr: 'inherit'
+	})
+	process.exit(await build.exited)
+}
+
 if (
 	target === 'node/adonis/index' &&
 	!existsSync('src/node/adonis/node_modules/@adonisjs/core')
