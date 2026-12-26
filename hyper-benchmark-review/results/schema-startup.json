@@ -1,0 +1,1812 @@
+{
+	"date": "2026-12-26",
+	"bun": "1.5.0",
+	"platform": "linux/x64",
+	"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+	"cores": 4,
+	"hyperCommit": "ee967594bdb1fb13c5b4a8e075063560d5436725",
+	"connections": 64,
+	"rounds": 20,
+	"rows": [
+		{
+			"round": 0,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.824973,
+			"allMs": 278.52538400000003,
+			"privateMb": 37.1171875,
+			"rssMb": 69.14453125
+		},
+		{
+			"round": 0,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 77.0404289999999,
+			"allMs": 503.3563899999999,
+			"privateMb": 58.57421875,
+			"rssMb": 90.578125
+		},
+		{
+			"round": 0,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.11715600000025,
+			"allMs": 120.662871,
+			"privateMb": 10.33203125,
+			"rssMb": 36.1328125
+		},
+		{
+			"round": 0,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.85921899999994,
+			"allMs": 237.0694410000001,
+			"privateMb": 15.55078125,
+			"rssMb": 44.578125
+		},
+		{
+			"round": 0,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.048601999999846,
+			"allMs": 241.7745289999998,
+			"privateMb": 15.37109375,
+			"rssMb": 45.84765625
+		},
+		{
+			"round": 0,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.735709999999926,
+			"allMs": 15.89466399999992,
+			"privateMb": 3.83203125,
+			"rssMb": 33.73828125
+		},
+		{
+			"round": 0,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.73165999999992,
+			"allMs": 9.591139999999996,
+			"privateMb": 3.0078125,
+			"rssMb": 26.12890625
+		},
+		{
+			"round": 0,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.212825000000066,
+			"allMs": 28.32815100000016,
+			"privateMb": 8.859375,
+			"rssMb": 37.15234375
+		},
+		{
+			"round": 0,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.94921199999999,
+			"allMs": 57.61554100000012,
+			"privateMb": 13.62890625,
+			"rssMb": 44.02734375
+		},
+		{
+			"round": 0,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.01299199999994,
+			"allMs": 15.20271700000012,
+			"privateMb": 3.828125,
+			"rssMb": 32.24609375
+		},
+		{
+			"round": 1,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.27321800000027,
+			"allMs": 28.76025400000026,
+			"privateMb": 9.4140625,
+			"rssMb": 37.6640625
+		},
+		{
+			"round": 1,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.23953799999981,
+			"allMs": 57.57436899999993,
+			"privateMb": 13.5703125,
+			"rssMb": 43.97265625
+		},
+		{
+			"round": 1,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.790723000000071,
+			"allMs": 15.880285000000185,
+			"privateMb": 3.828125,
+			"rssMb": 33.65625
+		},
+		{
+			"round": 1,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.944060000000263,
+			"allMs": 9.992292000000361,
+			"privateMb": 3.01171875,
+			"rssMb": 26.0703125
+		},
+		{
+			"round": 1,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.682526000000053,
+			"allMs": 16.976874999999836,
+			"privateMb": 3.83203125,
+			"rssMb": 32.265625
+		},
+		{
+			"round": 1,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.88683499999979,
+			"allMs": 124.32373699999971,
+			"privateMb": 10.40625,
+			"rssMb": 36.20703125
+		},
+		{
+			"round": 1,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 63.295268000000306,
+			"allMs": 263.9121320000004,
+			"privateMb": 36.91015625,
+			"rssMb": 69
+		},
+		{
+			"round": 1,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 74.44432099999995,
+			"allMs": 487.64290200000005,
+			"privateMb": 60.7890625,
+			"rssMb": 92.64453125
+		},
+		{
+			"round": 1,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.44648099999995,
+			"allMs": 278.8933450000004,
+			"privateMb": 15.34375,
+			"rssMb": 44.4296875
+		},
+		{
+			"round": 1,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.760245999999825,
+			"allMs": 258.7380519999997,
+			"privateMb": 15.5234375,
+			"rssMb": 46
+		},
+		{
+			"round": 2,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.758802999999716,
+			"allMs": 29.58168999999998,
+			"privateMb": 8.828125,
+			"rssMb": 37.0546875
+		},
+		{
+			"round": 2,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.489720999999918,
+			"allMs": 17.62291600000026,
+			"privateMb": 3.83203125,
+			"rssMb": 32.21875
+		},
+		{
+			"round": 2,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.957311000000118,
+			"allMs": 11.398968999999852,
+			"privateMb": 3.0078125,
+			"rssMb": 25.984375
+		},
+		{
+			"round": 2,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.50745200000074,
+			"allMs": 58.601401000000806,
+			"privateMb": 13.40234375,
+			"rssMb": 43.8046875
+		},
+		{
+			"round": 2,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.981001000000106,
+			"allMs": 15.87446,
+			"privateMb": 3.8203125,
+			"rssMb": 33.78515625
+		},
+		{
+			"round": 2,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 85.0904700000001,
+			"allMs": 506.6498730000003,
+			"privateMb": 59.07421875,
+			"rssMb": 91.15625
+		},
+		{
+			"round": 2,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 24.79287000000022,
+			"allMs": 270.82312699999966,
+			"privateMb": 15.50390625,
+			"rssMb": 44.69140625
+		},
+		{
+			"round": 2,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 65.40396099999998,
+			"allMs": 268.54291399999966,
+			"privateMb": 37.96875,
+			"rssMb": 69.95703125
+		},
+		{
+			"round": 2,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.42228999999952,
+			"allMs": 243.71049099999982,
+			"privateMb": 15.39453125,
+			"rssMb": 45.9765625
+		},
+		{
+			"round": 2,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.455626999999367,
+			"allMs": 118.69441000000006,
+			"privateMb": 10.48828125,
+			"rssMb": 36.21875
+		},
+		{
+			"round": 3,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.392955999999685,
+			"allMs": 60.02902999999969,
+			"privateMb": 13.20703125,
+			"rssMb": 43.5234375
+		},
+		{
+			"round": 3,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.741743999999926,
+			"allMs": 29.46711399999913,
+			"privateMb": 9.48046875,
+			"rssMb": 37.65625
+		},
+		{
+			"round": 3,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.806851000000279,
+			"allMs": 9.748485000000073,
+			"privateMb": 3.015625,
+			"rssMb": 26.09375
+		},
+		{
+			"round": 3,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.31473399999959,
+			"allMs": 15.78577099999984,
+			"privateMb": 3.828125,
+			"rssMb": 32.30859375
+		},
+		{
+			"round": 3,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.995982000000367,
+			"allMs": 15.72717300000022,
+			"privateMb": 3.81640625,
+			"rssMb": 33.70703125
+		},
+		{
+			"round": 3,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.468978999999308,
+			"allMs": 124.39725499999986,
+			"privateMb": 10.52734375,
+			"rssMb": 36.32421875
+		},
+		{
+			"round": 3,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 23.0668340000002,
+			"allMs": 247.559397,
+			"privateMb": 15.4921875,
+			"rssMb": 44.66015625
+		},
+		{
+			"round": 3,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 63.878232000000025,
+			"allMs": 275.3760089999996,
+			"privateMb": 36.43359375,
+			"rssMb": 68.3671875
+		},
+		{
+			"round": 3,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.53265399999964,
+			"allMs": 290.74980099999993,
+			"privateMb": 15.31640625,
+			"rssMb": 45.88671875
+		},
+		{
+			"round": 3,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 76.28052399999979,
+			"allMs": 518.6449919999995,
+			"privateMb": 58.10546875,
+			"rssMb": 90.0625
+		},
+		{
+			"round": 4,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.971912999999404,
+			"allMs": 17.212876999999935,
+			"privateMb": 3.83203125,
+			"rssMb": 33.80078125
+		},
+		{
+			"round": 4,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.641911000000619,
+			"allMs": 18.316963000000214,
+			"privateMb": 3.81640625,
+			"rssMb": 32.203125
+		},
+		{
+			"round": 4,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 38.31541500000003,
+			"allMs": 60.229261000000406,
+			"privateMb": 13.625,
+			"rssMb": 44.07421875
+		},
+		{
+			"round": 4,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.718503000000055,
+			"allMs": 9.632574000000204,
+			"privateMb": 3,
+			"rssMb": 26.12109375
+		},
+		{
+			"round": 4,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.18105199999991,
+			"allMs": 30.573177999999643,
+			"privateMb": 9.1640625,
+			"rssMb": 37.390625
+		},
+		{
+			"round": 4,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 76.22775600000023,
+			"allMs": 489.24209900000096,
+			"privateMb": 60.828125,
+			"rssMb": 92.72265625
+		},
+		{
+			"round": 4,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.760596000000078,
+			"allMs": 263.3242589999991,
+			"privateMb": 15.65625,
+			"rssMb": 44.73046875
+		},
+		{
+			"round": 4,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 25.21418099999937,
+			"allMs": 128.2204469999997,
+			"privateMb": 10.41796875,
+			"rssMb": 36.12890625
+		},
+		{
+			"round": 4,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.06251699999848,
+			"allMs": 256.844004999999,
+			"privateMb": 36.41015625,
+			"rssMb": 68.4375
+		},
+		{
+			"round": 4,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.46670400000039,
+			"allMs": 255.34140099999968,
+			"privateMb": 15.4296875,
+			"rssMb": 46.125
+		},
+		{
+			"round": 5,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.13980100000117,
+			"allMs": 27.936397000001307,
+			"privateMb": 9.41015625,
+			"rssMb": 37.16015625
+		},
+		{
+			"round": 5,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.54045799999949,
+			"allMs": 57.10336599999937,
+			"privateMb": 13.5859375,
+			"rssMb": 44.01171875
+		},
+		{
+			"round": 5,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.391647000000376,
+			"allMs": 16.00919299999987,
+			"privateMb": 3.828125,
+			"rssMb": 33.7421875
+		},
+		{
+			"round": 5,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.555156000000352,
+			"allMs": 9.819326999999248,
+			"privateMb": 3.01171875,
+			"rssMb": 26.1328125
+		},
+		{
+			"round": 5,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.033258999999816,
+			"allMs": 16.083889999999883,
+			"privateMb": 3.828125,
+			"rssMb": 32.19140625
+		},
+		{
+			"round": 5,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 74.55914800000028,
+			"allMs": 508.63216900000043,
+			"privateMb": 59.77734375,
+			"rssMb": 91.80078125
+		},
+		{
+			"round": 5,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.488537999999608,
+			"allMs": 119.94548899999972,
+			"privateMb": 10.5,
+			"rssMb": 36.31640625
+		},
+		{
+			"round": 5,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.22375000000102,
+			"allMs": 240.88700600000084,
+			"privateMb": 15.94140625,
+			"rssMb": 46.58203125
+		},
+		{
+			"round": 5,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 64.46482599999945,
+			"allMs": 276.16241400000035,
+			"privateMb": 37.68359375,
+			"rssMb": 69.66015625
+		},
+		{
+			"round": 5,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 23.113349999999627,
+			"allMs": 251.93289200000072,
+			"privateMb": 15.50390625,
+			"rssMb": 44.56640625
+		},
+		{
+			"round": 6,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.775642000000516,
+			"allMs": 15.225696999999855,
+			"privateMb": 3.8359375,
+			"rssMb": 33.5625
+		},
+		{
+			"round": 6,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.9480480000002,
+			"allMs": 27.762760999999955,
+			"privateMb": 9.375,
+			"rssMb": 37.2265625
+		},
+		{
+			"round": 6,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.625663999999233,
+			"allMs": 9.674541000000318,
+			"privateMb": 3.01171875,
+			"rssMb": 26
+		},
+		{
+			"round": 6,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.51309499999843,
+			"allMs": 60.576231999999436,
+			"privateMb": 13.2890625,
+			"rssMb": 43.60546875
+		},
+		{
+			"round": 6,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.928615999999238,
+			"allMs": 15.979731999999785,
+			"privateMb": 3.83203125,
+			"rssMb": 32.3125
+		},
+		{
+			"round": 6,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 72.7546680000014,
+			"allMs": 509.5824410000005,
+			"privateMb": 59.30078125,
+			"rssMb": 91.23046875
+		},
+		{
+			"round": 6,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.423360999999204,
+			"allMs": 257.08584399999927,
+			"privateMb": 14.921875,
+			"rssMb": 45.515625
+		},
+		{
+			"round": 6,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.1689609999994,
+			"allMs": 121.37657599999875,
+			"privateMb": 10.4921875,
+			"rssMb": 36.28125
+		},
+		{
+			"round": 6,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 64.23682699999881,
+			"allMs": 266.2485519999991,
+			"privateMb": 36.30078125,
+			"rssMb": 68.2734375
+		},
+		{
+			"round": 6,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 23.169554000000062,
+			"allMs": 263.47805399999925,
+			"privateMb": 15.5703125,
+			"rssMb": 44.58984375
+		},
+		{
+			"round": 7,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.84323399999994,
+			"allMs": 30.108260999999402,
+			"privateMb": 8.88671875,
+			"rssMb": 37.11328125
+		},
+		{
+			"round": 7,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.025768999999855,
+			"allMs": 17.867608999998993,
+			"privateMb": 3.828125,
+			"rssMb": 33.875
+		},
+		{
+			"round": 7,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 38.79015000000072,
+			"allMs": 60.44863500000065,
+			"privateMb": 13.453125,
+			"rssMb": 43.85546875
+		},
+		{
+			"round": 7,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.7552619999987655,
+			"allMs": 9.689088999999512,
+			"privateMb": 3,
+			"rssMb": 26.12890625
+		},
+		{
+			"round": 7,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.454729000000953,
+			"allMs": 15.749524000000747,
+			"privateMb": 3.828125,
+			"rssMb": 32.23828125
+		},
+		{
+			"round": 7,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 63.933326999998826,
+			"allMs": 266.05701899999985,
+			"privateMb": 37.81640625,
+			"rssMb": 69.8125
+		},
+		{
+			"round": 7,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.67776000000049,
+			"allMs": 241.04535899999973,
+			"privateMb": 15.53125,
+			"rssMb": 44.65234375
+		},
+		{
+			"round": 7,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 71.85148800000024,
+			"allMs": 464.1001130000004,
+			"privateMb": 60.45703125,
+			"rssMb": 92.4140625
+		},
+		{
+			"round": 7,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.077868000000308,
+			"allMs": 280.45572600000014,
+			"privateMb": 15.390625,
+			"rssMb": 46.0078125
+		},
+		{
+			"round": 7,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.8879769999985,
+			"allMs": 116.75012699999934,
+			"privateMb": 10.38671875,
+			"rssMb": 36.1796875
+		},
+		{
+			"round": 8,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 72.45706500000051,
+			"allMs": 454.8823940000002,
+			"privateMb": 60.55859375,
+			"rssMb": 92.70703125
+		},
+		{
+			"round": 8,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 60.70460699999967,
+			"allMs": 260.0501499999991,
+			"privateMb": 36.76953125,
+			"rssMb": 68.7421875
+		},
+		{
+			"round": 8,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 23.25934099999904,
+			"allMs": 249.45842400000038,
+			"privateMb": 15.26171875,
+			"rssMb": 44.35546875
+		},
+		{
+			"round": 8,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.649352000000363,
+			"allMs": 117.9332889999987,
+			"privateMb": 10.55078125,
+			"rssMb": 36.359375
+		},
+		{
+			"round": 8,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.677906999999323,
+			"allMs": 250.79724800000076,
+			"privateMb": 15.45703125,
+			"rssMb": 46.12109375
+		},
+		{
+			"round": 8,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.387697999998636,
+			"allMs": 29.004809999998542,
+			"privateMb": 8.765625,
+			"rssMb": 36.9921875
+		},
+		{
+			"round": 8,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.7450970000008965,
+			"allMs": 9.559089000000313,
+			"privateMb": 3,
+			"rssMb": 26.12109375
+		},
+		{
+			"round": 8,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.789064000000508,
+			"allMs": 15.498399000000063,
+			"privateMb": 3.828125,
+			"rssMb": 33.62109375
+		},
+		{
+			"round": 8,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.904136999999537,
+			"allMs": 14.972100999999384,
+			"privateMb": 3.82421875,
+			"rssMb": 32.140625
+		},
+		{
+			"round": 8,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.205652999999074,
+			"allMs": 59.828411000000415,
+			"privateMb": 14.26953125,
+			"rssMb": 44.671875
+		},
+		{
+			"round": 9,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 60.78931100000045,
+			"allMs": 263.2170989999995,
+			"privateMb": 36.1015625,
+			"rssMb": 68.0859375
+		},
+		{
+			"round": 9,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.117287999999462,
+			"allMs": 249.13728099999935,
+			"privateMb": 15.203125,
+			"rssMb": 45.78125
+		},
+		{
+			"round": 9,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 74.42248400000062,
+			"allMs": 452.2777350000015,
+			"privateMb": 60.80078125,
+			"rssMb": 92.6953125
+		},
+		{
+			"round": 9,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.35204000000158,
+			"allMs": 116.24949500000002,
+			"privateMb": 10.37109375,
+			"rssMb": 36.0703125
+		},
+		{
+			"round": 9,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.092617000002065,
+			"allMs": 233.48151000000144,
+			"privateMb": 15.50390625,
+			"rssMb": 44.53125
+		},
+		{
+			"round": 9,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.168852000002516,
+			"allMs": 58.13754500000141,
+			"privateMb": 14.01953125,
+			"rssMb": 44.46875
+		},
+		{
+			"round": 9,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.536642999999458,
+			"allMs": 9.449887999999191,
+			"privateMb": 3.01953125,
+			"rssMb": 26.109375
+		},
+		{
+			"round": 9,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.05394399999932,
+			"allMs": 29.341245999999956,
+			"privateMb": 8.5859375,
+			"rssMb": 36.7265625
+		},
+		{
+			"round": 9,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.827119000001403,
+			"allMs": 14.96944600000279,
+			"privateMb": 3.83984375,
+			"rssMb": 32.3203125
+		},
+		{
+			"round": 9,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.406058000000485,
+			"allMs": 14.931323000000702,
+			"privateMb": 3.8125,
+			"rssMb": 33.65234375
+		},
+		{
+			"round": 10,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.138358000000153,
+			"allMs": 248.22920700000032,
+			"privateMb": 15.5703125,
+			"rssMb": 44.64453125
+		},
+		{
+			"round": 10,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 73.73042799999894,
+			"allMs": 482.2514909999991,
+			"privateMb": 60.2421875,
+			"rssMb": 92.328125
+		},
+		{
+			"round": 10,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.081106999998156,
+			"allMs": 263.410992000001,
+			"privateMb": 15.484375,
+			"rssMb": 45.9609375
+		},
+		{
+			"round": 10,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.780267000001913,
+			"allMs": 118.60308000000077,
+			"privateMb": 10.31640625,
+			"rssMb": 36.0703125
+		},
+		{
+			"round": 10,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.643301000000065,
+			"allMs": 259.26398199999676,
+			"privateMb": 36.7734375,
+			"rssMb": 68.92578125
+		},
+		{
+			"round": 10,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.646980000001349,
+			"allMs": 9.434214000000793,
+			"privateMb": 3,
+			"rssMb": 26.078125
+		},
+		{
+			"round": 10,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 35.84445399999822,
+			"allMs": 56.44322100000136,
+			"privateMb": 13.15234375,
+			"rssMb": 43.5546875
+		},
+		{
+			"round": 10,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.743442999999388,
+			"allMs": 15.042395999997098,
+			"privateMb": 3.8203125,
+			"rssMb": 33.5
+		},
+		{
+			"round": 10,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.894758999998885,
+			"allMs": 15.669103999996878,
+			"privateMb": 3.8203125,
+			"rssMb": 32.19140625
+		},
+		{
+			"round": 10,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 21.988578000000416,
+			"allMs": 30.737142000001768,
+			"privateMb": 9.02734375,
+			"rssMb": 37.16796875
+		},
+		{
+			"round": 11,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 59.72000299999854,
+			"allMs": 255.47008600000117,
+			"privateMb": 37.4296875,
+			"rssMb": 69.51953125
+		},
+		{
+			"round": 11,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.272413999999117,
+			"allMs": 238.8488099999995,
+			"privateMb": 15.2734375,
+			"rssMb": 44.44140625
+		},
+		{
+			"round": 11,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.03702400000111,
+			"allMs": 244.74313400000028,
+			"privateMb": 15.53515625,
+			"rssMb": 46.01171875
+		},
+		{
+			"round": 11,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.29387499999939,
+			"allMs": 123.22731600000043,
+			"privateMb": 10.4921875,
+			"rssMb": 36.30078125
+		},
+		{
+			"round": 11,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 74.31882799999948,
+			"allMs": 502.44209000000046,
+			"privateMb": 59.83984375,
+			"rssMb": 91.86328125
+		},
+		{
+			"round": 11,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.1381790000014,
+			"allMs": 29.010772000001452,
+			"privateMb": 9.4765625,
+			"rssMb": 37.65234375
+		},
+		{
+			"round": 11,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.075827999997273,
+			"allMs": 15.957335999999486,
+			"privateMb": 3.81640625,
+			"rssMb": 33.72265625
+		},
+		{
+			"round": 11,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.14927000000171,
+			"allMs": 60.3217790000017,
+			"privateMb": 13.40234375,
+			"rssMb": 43.8046875
+		},
+		{
+			"round": 11,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.543053999997937,
+			"allMs": 9.238029000000097,
+			"privateMb": 3.01171875,
+			"rssMb": 26.05078125
+		},
+		{
+			"round": 11,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.8356789999998,
+			"allMs": 15.822355000000243,
+			"privateMb": 3.828125,
+			"rssMb": 32.1015625
+		},
+		{
+			"round": 12,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.180037999998603,
+			"allMs": 15.401746999999887,
+			"privateMb": 3.8203125,
+			"rssMb": 33.8515625
+		},
+		{
+			"round": 12,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 38.58979400000317,
+			"allMs": 59.58977000000232,
+			"privateMb": 14.43359375,
+			"rssMb": 44.859375
+		},
+		{
+			"round": 12,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.387463999999454,
+			"allMs": 9.156888999998046,
+			"privateMb": 3.00390625,
+			"rssMb": 26.19140625
+		},
+		{
+			"round": 12,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.619533999997657,
+			"allMs": 26.722712999999203,
+			"privateMb": 9.03125,
+			"rssMb": 36.8828125
+		},
+		{
+			"round": 12,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.820786000000226,
+			"allMs": 15.149199999999837,
+			"privateMb": 3.82421875,
+			"rssMb": 32.1953125
+		},
+		{
+			"round": 12,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.7236699999994,
+			"allMs": 116.55159300000014,
+			"privateMb": 10.375,
+			"rssMb": 36.0078125
+		},
+		{
+			"round": 12,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 74.44281599999886,
+			"allMs": 458.7389320000002,
+			"privateMb": 59.875,
+			"rssMb": 91.78125
+		},
+		{
+			"round": 12,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 21.973849999998492,
+			"allMs": 244.08267499999783,
+			"privateMb": 15.40234375,
+			"rssMb": 44.49609375
+		},
+		{
+			"round": 12,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.07247400000051,
+			"allMs": 265.00659599999926,
+			"privateMb": 37.73828125,
+			"rssMb": 69.8515625
+		},
+		{
+			"round": 12,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.386938999999984,
+			"allMs": 306.07221899999786,
+			"privateMb": 15.54296875,
+			"rssMb": 46.33203125
+		},
+		{
+			"round": 13,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.887684999997873,
+			"allMs": 18.36628700000074,
+			"privateMb": 3.8203125,
+			"rssMb": 32.14453125
+		},
+		{
+			"round": 13,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 7.399045000001934,
+			"allMs": 10.98737600000095,
+			"privateMb": 3.02734375,
+			"rssMb": 26.15625
+		},
+		{
+			"round": 13,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 21.91537199999948,
+			"allMs": 30.192313999999897,
+			"privateMb": 8.640625,
+			"rssMb": 36.8671875
+		},
+		{
+			"round": 13,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.87043400000039,
+			"allMs": 56.69897800000035,
+			"privateMb": 13.578125,
+			"rssMb": 43.98046875
+		},
+		{
+			"round": 13,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.021054999997432,
+			"allMs": 16.043943999997282,
+			"privateMb": 3.83203125,
+			"rssMb": 33.75390625
+		},
+		{
+			"round": 13,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.417083000000275,
+			"allMs": 259.2089010000018,
+			"privateMb": 36.44921875,
+			"rssMb": 68.4765625
+		},
+		{
+			"round": 13,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.823959000001196,
+			"allMs": 117.58229800000117,
+			"privateMb": 10.3671875,
+			"rssMb": 36.109375
+		},
+		{
+			"round": 13,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.35229000000254,
+			"allMs": 236.54962800000067,
+			"privateMb": 15.50390625,
+			"rssMb": 44.6484375
+		},
+		{
+			"round": 13,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.150643000000855,
+			"allMs": 240.8034860000007,
+			"privateMb": 15.5078125,
+			"rssMb": 45.93359375
+		},
+		{
+			"round": 13,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 72.04098599999998,
+			"allMs": 454.23055999999997,
+			"privateMb": 60.703125,
+			"rssMb": 92.66015625
+		},
+		{
+			"round": 14,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.8093989999979385,
+			"allMs": 9.68376999999964,
+			"privateMb": 3.00390625,
+			"rssMb": 26.1328125
+		},
+		{
+			"round": 14,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.41516599999886,
+			"allMs": 58.490813000000344,
+			"privateMb": 13.20703125,
+			"rssMb": 43.52734375
+		},
+		{
+			"round": 14,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.899948999998742,
+			"allMs": 15.41423500000019,
+			"privateMb": 3.8203125,
+			"rssMb": 33.6015625
+		},
+		{
+			"round": 14,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.966974999999366,
+			"allMs": 28.046191999997973,
+			"privateMb": 8.77734375,
+			"rssMb": 37.08984375
+		},
+		{
+			"round": 14,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.746950000000652,
+			"allMs": 15.375163999997312,
+			"privateMb": 3.82421875,
+			"rssMb": 32.1015625
+		},
+		{
+			"round": 14,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.030597999997553,
+			"allMs": 115.4174439999988,
+			"privateMb": 10.51171875,
+			"rssMb": 36.21875
+		},
+		{
+			"round": 14,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 73.71973400000206,
+			"allMs": 459.4923880000024,
+			"privateMb": 59.28515625,
+			"rssMb": 91.09375
+		},
+		{
+			"round": 14,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 23.039746000002197,
+			"allMs": 242.82050600000002,
+			"privateMb": 15.13671875,
+			"rssMb": 45.80078125
+		},
+		{
+			"round": 14,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 21.903934000001755,
+			"allMs": 233.3983810000027,
+			"privateMb": 15.18359375,
+			"rssMb": 44.2578125
+		},
+		{
+			"round": 14,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 63.52180600000065,
+			"allMs": 259.66701900000044,
+			"privateMb": 36.65234375,
+			"rssMb": 68.7421875
+		},
+		{
+			"round": 15,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 60.868665999998484,
+			"allMs": 257.152478,
+			"privateMb": 36.4140625,
+			"rssMb": 68.37890625
+		},
+		{
+			"round": 15,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 73.4077040000011,
+			"allMs": 449.021385,
+			"privateMb": 58.40234375,
+			"rssMb": 90.265625
+		},
+		{
+			"round": 15,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.705818999998883,
+			"allMs": 116.28339699999924,
+			"privateMb": 10.37890625,
+			"rssMb": 36.1796875
+		},
+		{
+			"round": 15,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.30054999999993,
+			"allMs": 243.862086000001,
+			"privateMb": 15.4375,
+			"rssMb": 44.44140625
+		},
+		{
+			"round": 15,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.057204000000638,
+			"allMs": 241.7609130000019,
+			"privateMb": 15.4296875,
+			"rssMb": 46.05859375
+		},
+		{
+			"round": 15,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.118241000000125,
+			"allMs": 59.40745699999752,
+			"privateMb": 14.2734375,
+			"rssMb": 44.56640625
+		},
+		{
+			"round": 15,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 20.218550999998115,
+			"allMs": 29.898058999999193,
+			"privateMb": 8.58984375,
+			"rssMb": 36.81640625
+		},
+		{
+			"round": 15,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.894191999999748,
+			"allMs": 16.068434000000707,
+			"privateMb": 3.8359375,
+			"rssMb": 32.31640625
+		},
+		{
+			"round": 15,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.538304000001517,
+			"allMs": 9.284101000001101,
+			"privateMb": 3.01171875,
+			"rssMb": 26.1328125
+		},
+		{
+			"round": 15,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.747698999999557,
+			"allMs": 15.832367999999406,
+			"privateMb": 3.82421875,
+			"rssMb": 33.85546875
+		},
+		{
+			"round": 16,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.777726000000257,
+			"allMs": 15.691475999999966,
+			"privateMb": 3.8203125,
+			"rssMb": 32.19921875
+		},
+		{
+			"round": 16,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.648292000001675,
+			"allMs": 15.060741000001144,
+			"privateMb": 3.83203125,
+			"rssMb": 33.52734375
+		},
+		{
+			"round": 16,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.387656999999308,
+			"allMs": 9.108401999998023,
+			"privateMb": 3.00390625,
+			"rssMb": 26
+		},
+		{
+			"round": 16,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.5321449999974,
+			"allMs": 57.22629899999811,
+			"privateMb": 13.5390625,
+			"rssMb": 44
+		},
+		{
+			"round": 16,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.928493999999773,
+			"allMs": 28.41975100000127,
+			"privateMb": 9,
+			"rssMb": 37.2265625
+		},
+		{
+			"round": 16,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.09847499999887,
+			"allMs": 240.64824099999896,
+			"privateMb": 15.12890625,
+			"rssMb": 44.203125
+		},
+		{
+			"round": 16,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 72.99384500000087,
+			"allMs": 447.4763869999988,
+			"privateMb": 60.08984375,
+			"rssMb": 91.9375
+		},
+		{
+			"round": 16,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.50617300000158,
+			"allMs": 255.06624200000078,
+			"privateMb": 36.953125,
+			"rssMb": 68.98046875
+		},
+		{
+			"round": 16,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.707760999997845,
+			"allMs": 119.06664900000033,
+			"privateMb": 10.48828125,
+			"rssMb": 36.15625
+		},
+		{
+			"round": 16,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.236965000000055,
+			"allMs": 255.20412800000122,
+			"privateMb": 15.25,
+			"rssMb": 45.8984375
+		},
+		{
+			"round": 17,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 36.34615699999995,
+			"allMs": 57.427549,
+			"privateMb": 13.5078125,
+			"rssMb": 43.91015625
+		},
+		{
+			"round": 17,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.599777999999787,
+			"allMs": 9.321295999998256,
+			"privateMb": 3.00390625,
+			"rssMb": 26.09375
+		},
+		{
+			"round": 17,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.000622999999905,
+			"allMs": 15.003360999999131,
+			"privateMb": 3.8359375,
+			"rssMb": 32.07421875
+		},
+		{
+			"round": 17,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.616041000001132,
+			"allMs": 27.45440100000269,
+			"privateMb": 8.94140625,
+			"rssMb": 37.16015625
+		},
+		{
+			"round": 17,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.549395000001823,
+			"allMs": 15.145954999999958,
+			"privateMb": 3.83203125,
+			"rssMb": 33.61328125
+		},
+		{
+			"round": 17,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 71.60231000000203,
+			"allMs": 465.6462930000016,
+			"privateMb": 58.84765625,
+			"rssMb": 90.8671875
+		},
+		{
+			"round": 17,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 67.32949500000177,
+			"allMs": 267.9705430000031,
+			"privateMb": 36.875,
+			"rssMb": 69.02734375
+		},
+		{
+			"round": 17,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.520799999998417,
+			"allMs": 246.2922329999965,
+			"privateMb": 15.5234375,
+			"rssMb": 44.62890625
+		},
+		{
+			"round": 17,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.702108999998018,
+			"allMs": 122.63014199999816,
+			"privateMb": 10.48046875,
+			"rssMb": 36.2421875
+		},
+		{
+			"round": 17,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.28578899999775,
+			"allMs": 248.43989299999885,
+			"privateMb": 15.48046875,
+			"rssMb": 45.95703125
+		},
+		{
+			"round": 18,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.323873000001186,
+			"allMs": 246.12044199999946,
+			"privateMb": 15.7421875,
+			"rssMb": 44.796875
+		},
+		{
+			"round": 18,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.350146999997378,
+			"allMs": 275.25882099999944,
+			"privateMb": 15.1953125,
+			"rssMb": 45.7890625
+		},
+		{
+			"round": 18,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 21.55475899999874,
+			"allMs": 123.21500100000048,
+			"privateMb": 10.46875,
+			"rssMb": 36.203125
+		},
+		{
+			"round": 18,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 73.5476579999995,
+			"allMs": 504.56249599999865,
+			"privateMb": 58.05078125,
+			"rssMb": 89.97265625
+		},
+		{
+			"round": 18,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 61.594184999998106,
+			"allMs": 267.63605599999937,
+			"privateMb": 37.15625,
+			"rssMb": 69.09765625
+		},
+		{
+			"round": 18,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 7.223884000002727,
+			"allMs": 10.82718400000158,
+			"privateMb": 3.00390625,
+			"rssMb": 25.984375
+		},
+		{
+			"round": 18,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.66719799999919,
+			"allMs": 27.865443999999115,
+			"privateMb": 8.8671875,
+			"rssMb": 37.0703125
+		},
+		{
+			"round": 18,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 38.21573500000159,
+			"allMs": 63.75608700000157,
+			"privateMb": 13.84375,
+			"rssMb": 44.18359375
+		},
+		{
+			"round": 18,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 8.039106000000174,
+			"allMs": 16.28697199999806,
+			"privateMb": 3.828125,
+			"rssMb": 33.671875
+		},
+		{
+			"round": 18,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 8.143425000002026,
+			"allMs": 15.550695000001724,
+			"privateMb": 3.828125,
+			"rssMb": 32.04296875
+		},
+		{
+			"round": 19,
+			"routes": 25,
+			"variant": "aot-control",
+			"firstMs": 7.624008000002505,
+			"allMs": 15.298154000000068,
+			"privateMb": 3.8203125,
+			"rssMb": 33.7265625
+		},
+		{
+			"round": 19,
+			"routes": 25,
+			"variant": "aot-plain",
+			"firstMs": 7.472196000002441,
+			"allMs": 15.018857000002754,
+			"privateMb": 3.83203125,
+			"rssMb": 32.3125
+		},
+		{
+			"round": 19,
+			"routes": 25,
+			"variant": "aot-plugin",
+			"firstMs": 6.718672000002698,
+			"allMs": 9.543139000001247,
+			"privateMb": 2.99609375,
+			"rssMb": 26.08203125
+		},
+		{
+			"round": 19,
+			"routes": 25,
+			"variant": "jit-plugin",
+			"firstMs": 19.748687999999675,
+			"allMs": 29.364658000002237,
+			"privateMb": 9.4296875,
+			"rssMb": 37.65625
+		},
+		{
+			"round": 19,
+			"routes": 25,
+			"variant": "jit-plain",
+			"firstMs": 37.17477700000018,
+			"allMs": 59.90393100000074,
+			"privateMb": 13.28125,
+			"rssMb": 43.68359375
+		},
+		{
+			"round": 19,
+			"routes": 1000,
+			"variant": "aot-plugin",
+			"firstMs": 20.751255999999557,
+			"allMs": 120.02936000000045,
+			"privateMb": 10.375,
+			"rssMb": 36.02734375
+		},
+		{
+			"round": 19,
+			"routes": 1000,
+			"variant": "aot-plain",
+			"firstMs": 22.62713200000144,
+			"allMs": 244.12910900000134,
+			"privateMb": 15.4921875,
+			"rssMb": 44.51953125
+		},
+		{
+			"round": 19,
+			"routes": 1000,
+			"variant": "aot-control",
+			"firstMs": 22.00828100000217,
+			"allMs": 239.4602440000017,
+			"privateMb": 15.3671875,
+			"rssMb": 45.96875
+		},
+		{
+			"round": 19,
+			"routes": 1000,
+			"variant": "jit-plugin",
+			"firstMs": 62.34525600000052,
+			"allMs": 260.4020759999985,
+			"privateMb": 37.05078125,
+			"rssMb": 69.078125
+		},
+		{
+			"round": 19,
+			"routes": 1000,
+			"variant": "jit-plain",
+			"firstMs": 75.99289900000076,
+			"allMs": 518.156762999999,
+			"privateMb": 56.90625,
+			"rssMb": 88.86328125
+		}
+	]
+}

@@ -40,7 +40,7 @@ No speedup is expected here either. Without the plugin, Elysia serves these four
 
 The published bundle column shows Elysia v2 at 155.9 KB. Built as its docs recommend, it is 37% smaller. Hyper's published 28.3 KB is still much smaller.
 
-These routes have no schemas. The plugin also compiles validation, which this benchmark doesn't use and this review didn't measure.
+These routes have no schemas. With schemas the plugin matters a lot: the same build command makes Elysia v2 17-36% slower than Bun's JIT, and the plugin fixes that. See [Elysia's AOT plugin on routes with schemas](./elysia-aot-with-schemas.md).
 
 ## Fix
 

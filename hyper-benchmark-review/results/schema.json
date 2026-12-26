@@ -1,0 +1,973 @@
+{
+	"date": "2026-12-26",
+	"bun": "1.5.0",
+	"platform": "linux/x64",
+	"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+	"cores": 4,
+	"hyperCommit": "ee967594bdb1fb13c5b4a8e075063560d5436725",
+	"connections": 64,
+	"rounds": 8,
+	"seconds": 1,
+	"rows": [
+		{
+			"round": 0,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 185559
+		},
+		{
+			"round": 0,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 179160
+		},
+		{
+			"round": 0,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 91507
+		},
+		{
+			"round": 0,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 118158
+		},
+		{
+			"round": 0,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 180227
+		},
+		{
+			"round": 0,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 85967
+		},
+		{
+			"round": 0,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 175380
+		},
+		{
+			"round": 0,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 108482
+		},
+		{
+			"round": 0,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 217507
+		},
+		{
+			"round": 0,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 137642
+		},
+		{
+			"round": 0,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 207716
+		},
+		{
+			"round": 0,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 180964
+		},
+		{
+			"round": 0,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 218804
+		},
+		{
+			"round": 0,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 137242
+		},
+		{
+			"round": 0,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 208094
+		},
+		{
+			"round": 0,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 173205
+		},
+		{
+			"round": 0,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 166998
+		},
+		{
+			"round": 0,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 204869
+		},
+		{
+			"round": 0,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 142604
+		},
+		{
+			"round": 0,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 215600
+		},
+		{
+			"round": 1,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 217444
+		},
+		{
+			"round": 1,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 137475
+		},
+		{
+			"round": 1,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 178033
+		},
+		{
+			"round": 1,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 211403
+		},
+		{
+			"round": 1,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 85685
+		},
+		{
+			"round": 1,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 173561
+		},
+		{
+			"round": 1,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 185799
+		},
+		{
+			"round": 1,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 108032
+		},
+		{
+			"round": 1,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 113549
+		},
+		{
+			"round": 1,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 182554
+		},
+		{
+			"round": 1,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 169788
+		},
+		{
+			"round": 1,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 82668
+		},
+		{
+			"round": 1,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 218548
+		},
+		{
+			"round": 1,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 138880
+		},
+		{
+			"round": 1,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 196104
+		},
+		{
+			"round": 1,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 176249
+		},
+		{
+			"round": 1,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 216394
+		},
+		{
+			"round": 1,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 206986
+		},
+		{
+			"round": 1,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 158890
+		},
+		{
+			"round": 1,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 131563
+		},
+		{
+			"round": 2,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 171952
+		},
+		{
+			"round": 2,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 203885
+		},
+		{
+			"round": 2,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 140187
+		},
+		{
+			"round": 2,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 208519
+		},
+		{
+			"round": 2,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 225022
+		},
+		{
+			"round": 2,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 223838
+		},
+		{
+			"round": 2,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 184856
+		},
+		{
+			"round": 2,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 140813
+		},
+		{
+			"round": 2,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 85130
+		},
+		{
+			"round": 2,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 107154
+		},
+		{
+			"round": 2,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 165512
+		},
+		{
+			"round": 2,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 177252
+		},
+		{
+			"round": 2,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 173820
+		},
+		{
+			"round": 2,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 113931
+		},
+		{
+			"round": 2,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 181105
+		},
+		{
+			"round": 2,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 92669
+		},
+		{
+			"round": 2,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 212675
+		},
+		{
+			"round": 2,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 205322
+		},
+		{
+			"round": 2,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 175144
+		},
+		{
+			"round": 2,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 124879
+		},
+		{
+			"round": 3,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 177562
+		},
+		{
+			"round": 3,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 170262
+		},
+		{
+			"round": 3,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 87657
+		},
+		{
+			"round": 3,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 106860
+		},
+		{
+			"round": 3,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 185813
+		},
+		{
+			"round": 3,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 110889
+		},
+		{
+			"round": 3,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 91190
+		},
+		{
+			"round": 3,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 164888
+		},
+		{
+			"round": 3,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 212939
+		},
+		{
+			"round": 3,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 138288
+		},
+		{
+			"round": 3,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 228755
+		},
+		{
+			"round": 3,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 182197
+		},
+		{
+			"round": 3,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 143753
+		},
+		{
+			"round": 3,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 233390
+		},
+		{
+			"round": 3,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 214743
+		},
+		{
+			"round": 3,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 180130
+		},
+		{
+			"round": 3,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 220078
+		},
+		{
+			"round": 3,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 175566
+		},
+		{
+			"round": 3,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 142398
+		},
+		{
+			"round": 3,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 215418
+		},
+		{
+			"round": 4,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 115751
+		},
+		{
+			"round": 4,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 166976
+		},
+		{
+			"round": 4,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 178095
+		},
+		{
+			"round": 4,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 88889
+		},
+		{
+			"round": 4,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 205074
+		},
+		{
+			"round": 4,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 142029
+		},
+		{
+			"round": 4,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 224703
+		},
+		{
+			"round": 4,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 173906
+		},
+		{
+			"round": 4,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 228442
+		},
+		{
+			"round": 4,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 219121
+		},
+		{
+			"round": 4,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 143427
+		},
+		{
+			"round": 4,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 184517
+		},
+		{
+			"round": 4,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 143176
+		},
+		{
+			"round": 4,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 186102
+		},
+		{
+			"round": 4,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 220092
+		},
+		{
+			"round": 4,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 222498
+		},
+		{
+			"round": 4,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 184670
+		},
+		{
+			"round": 4,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 175658
+		},
+		{
+			"round": 4,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 116372
+		},
+		{
+			"round": 4,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 90946
+		},
+		{
+			"round": 5,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 224819
+		},
+		{
+			"round": 5,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 181155
+		},
+		{
+			"round": 5,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 223718
+		},
+		{
+			"round": 5,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 143868
+		},
+		{
+			"round": 5,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 174944
+		},
+		{
+			"round": 5,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 93867
+		},
+		{
+			"round": 5,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 194011
+		},
+		{
+			"round": 5,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 115801
+		},
+		{
+			"round": 5,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 227815
+		},
+		{
+			"round": 5,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 211554
+		},
+		{
+			"round": 5,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 179420
+		},
+		{
+			"round": 5,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 135510
+		},
+		{
+			"round": 5,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 175075
+		},
+		{
+			"round": 5,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 88139
+		},
+		{
+			"round": 5,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 186701
+		},
+		{
+			"round": 5,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 118678
+		},
+		{
+			"round": 5,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 216091
+		},
+		{
+			"round": 5,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 213745
+		},
+		{
+			"round": 5,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 176903
+		},
+		{
+			"round": 5,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 141572
+		},
+		{
+			"round": 6,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 94516
+		},
+		{
+			"round": 6,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 113905
+		},
+		{
+			"round": 6,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 185187
+		},
+		{
+			"round": 6,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 171789
+		},
+		{
+			"round": 6,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 118280
+		},
+		{
+			"round": 6,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 171623
+		},
+		{
+			"round": 6,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 86139
+		},
+		{
+			"round": 6,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 177020
+		},
+		{
+			"round": 6,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 212865
+		},
+		{
+			"round": 6,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 167865
+		},
+		{
+			"round": 6,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 143703
+		},
+		{
+			"round": 6,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 223842
+		},
+		{
+			"round": 6,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 222879
+		},
+		{
+			"round": 6,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 176446
+		},
+		{
+			"round": 6,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 224084
+		},
+		{
+			"round": 6,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 144279
+		},
+		{
+			"round": 6,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 230240
+		},
+		{
+			"round": 6,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 180058
+		},
+		{
+			"round": 6,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 142892
+		},
+		{
+			"round": 6,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 215806
+		},
+		{
+			"round": 7,
+			"variant": "aot-plugin",
+			"test": "plaintext",
+			"rps": 222777
+		},
+		{
+			"round": 7,
+			"variant": "aot-plugin",
+			"test": "post",
+			"rps": 140220
+		},
+		{
+			"round": 7,
+			"variant": "aot-plugin",
+			"test": "params",
+			"rps": 174506
+		},
+		{
+			"round": 7,
+			"variant": "aot-plugin",
+			"test": "json",
+			"rps": 216767
+		},
+		{
+			"round": 7,
+			"variant": "aot-control",
+			"test": "json",
+			"rps": 174265
+		},
+		{
+			"round": 7,
+			"variant": "aot-control",
+			"test": "plaintext",
+			"rps": 190063
+		},
+		{
+			"round": 7,
+			"variant": "aot-control",
+			"test": "params",
+			"rps": 115092
+		},
+		{
+			"round": 7,
+			"variant": "aot-control",
+			"test": "post",
+			"rps": 91787
+		},
+		{
+			"round": 7,
+			"variant": "aot-plain",
+			"test": "json",
+			"rps": 170191
+		},
+		{
+			"round": 7,
+			"variant": "aot-plain",
+			"test": "plaintext",
+			"rps": 189543
+		},
+		{
+			"round": 7,
+			"variant": "aot-plain",
+			"test": "params",
+			"rps": 116694
+		},
+		{
+			"round": 7,
+			"variant": "aot-plain",
+			"test": "post",
+			"rps": 90478
+		},
+		{
+			"round": 7,
+			"variant": "jit-plugin",
+			"test": "params",
+			"rps": 177835
+		},
+		{
+			"round": 7,
+			"variant": "jit-plugin",
+			"test": "json",
+			"rps": 217268
+		},
+		{
+			"round": 7,
+			"variant": "jit-plugin",
+			"test": "plaintext",
+			"rps": 221303
+		},
+		{
+			"round": 7,
+			"variant": "jit-plugin",
+			"test": "post",
+			"rps": 141871
+		},
+		{
+			"round": 7,
+			"variant": "jit-plain",
+			"test": "plaintext",
+			"rps": 221706
+		},
+		{
+			"round": 7,
+			"variant": "jit-plain",
+			"test": "post",
+			"rps": 140169
+		},
+		{
+			"round": 7,
+			"variant": "jit-plain",
+			"test": "json",
+			"rps": 226318
+		},
+		{
+			"round": 7,
+			"variant": "jit-plain",
+			"test": "params",
+			"rps": 182463
+		}
+	]
+}
