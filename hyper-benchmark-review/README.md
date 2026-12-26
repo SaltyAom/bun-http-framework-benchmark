@@ -51,7 +51,7 @@ The load client matters here. With Hyper's own client and 30-second runs, minima
 
 ## Limits of this review
 
-- Everything ran on a 4-core Intel Xeon VM (2.3 GHz, Linux x64) with Bun 1.5.0. The published run used an Apple M4. Absolute numbers don't transfer, and percentages may not either.
+- The issue pages and the results above come from a cloud VM with 4 vCPUs (Intel Xeon at 2.3 GHz, Linux x64), running Bun 1.5.0. The published run used an Apple M4. Absolute numbers don't transfer, and percentages may not either.
 - The load client shares the machine with the server, as in Hyper's setup.
 - Only Hyper and Elysia were measured again. The Node.js, Go and PHP targets were not.
 - Claims about the homepage come from its source code, not from the live site. Bun's and Elysia's docs were read from their source repositories too.
@@ -59,7 +59,13 @@ The load client matters here. With Hyper's own client and 30-second runs, minima
 
 ## Reproduce
 
-Needs Linux, git, Bun 1.5.0 and bombardier (`go install github.com/codesenberg/bombardier@v1.2.6`).
+On macOS or Linux, this runs everything in about 45 minutes and adds the results to this page. It needs git and Bun. See [Run locally](./RUN-LOCALLY.md) for a quick check first.
+
+```bash
+bunx bun@1.5.0 scripts/run.ts
+```
+
+Or run one script at a time, with Bun 1.5.0:
 
 ```bash
 bun scripts/setup.ts      # clone Hyper at the reviewed commit, build all servers
@@ -76,10 +82,8 @@ The [schema test](./elysia-aot-with-schemas.md#reproduce) has its own setup scri
 
 Raw data for every table is in [`results/`](./results).
 
-To test the patches, apply them in order to a copy of the reviewed commit:
+Setup also makes a copy of Hyper with all patches applied. To test it:
 
 ```bash
-git -C .work/hyper worktree add ../hyper-fixed ee967594bdb1fb13c5b4a8e075063560d5436725
-git -C .work/hyper-fixed apply $PWD/fixes/*.patch
 HYPER_RUNNER=$PWD/.work/hyper-fixed/tools/bench-techempower.ts bun scripts/counting.ts
 ```

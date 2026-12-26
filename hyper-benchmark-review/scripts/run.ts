@@ -1,4 +1,5 @@
-// Runs the whole review on this machine and writes results/<machine>/report.md.
+// Runs the whole review on this machine, writes results/<machine>/report.md and
+// adds the results to README.md.
 //
 //   bunx bun@1.5.0 scripts/run.ts quick   checks that everything works, numbers mean nothing
 //   bunx bun@1.5.0 scripts/run.ts         the real run
@@ -68,6 +69,8 @@ const steps: [title: string, script: string, env?: Record<string, string>][] = [
 ]
 const small = { ROUNDS: '2', TRIALS: '1', SECONDS_PER_RUN: '1', SHORT: '1', LONG: '1', LONG_SECONDS: '4' }
 
+writeFileSync(`${resultsDir}/system.json`, JSON.stringify(system, null, '\t') + '\n')
+
 let report = `# Results: ${machine}\n\n${quick ? '**Quick check. These numbers mean nothing.**\n\n' : ''}`
 for (const [key, value] of Object.entries(system))
 	if (value !== undefined) report += `- ${key}: ${value}\n`
@@ -99,6 +102,13 @@ for (const [index, [title, script, env]] of steps.entries()) {
 
 console.log(`\nFinished in ${Math.round((performance.now() - began) / 60_000)} min: results/${machine}/report.md`)
 if (failed.length) {
-	console.error(`Failed: ${failed.join(', ')}`)
+	console.error(`Failed: ${failed.join(', ')}. README.md was not changed.`)
 	process.exit(1)
 }
+// The quick check has no 30 s runs, so there is nothing to add
+if (!quick)
+	Bun.spawnSync([bun, `${root}/scripts/readme.ts`], {
+		env: { ...process.env, MACHINE: machine },
+		stdout: 'inherit',
+		stderr: 'inherit'
+	})

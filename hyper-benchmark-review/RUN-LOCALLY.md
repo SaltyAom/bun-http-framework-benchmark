@@ -20,10 +20,12 @@ bunx bun@1.5.0 scripts/run.ts
 
 ## Results
 
-Everything goes into `results/<machine>/`, for example `results/apple-m4/`:
+A full run adds a section to [README.md](./README.md) with your numbers next to the VM's. Running it again replaces that section.
+
+The rest goes into `results/<machine>/`, for example `results/apple-m4/`:
 
 - `report.md` has every table, plus the CPU, core count, RAM, OS and power source
-- the `.json` files have the raw data
+- the `.json` files have the raw data and the specs
 
 The report contains no user name or host name. The files directly in `results/` belong to the published tables and are not overwritten.
 
