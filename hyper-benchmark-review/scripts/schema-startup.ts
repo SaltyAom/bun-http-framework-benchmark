@@ -1,8 +1,7 @@
 // Startup time and memory of Elysia with schemas. "aot-control" is a copy of
 // "aot-plain": any difference between those two is noise.
 // Total RSS includes file pages of the binary, which vary even between copies.
-import { readFileSync } from 'node:fs'
-import { bin, median, save, shuffle, table } from './lib'
+import { bin, median, memoryOf, save, shuffle, table } from './lib'
 
 const rounds = Number(process.env.ROUNDS ?? 20)
 const variants = {
@@ -21,7 +20,7 @@ const metrics = {
 	rssMb: 'Total RSS after that, MB'
 } as const
 type Metric = keyof typeof metrics
-type Row = { round: number; routes: number; variant: string } & Record<Metric, number>
+type Row = { round: number; routes: number; variant: string } & Record<Metric, number | null>
 
 const start = async (routes: number, variant: string) => {
 	const began = performance.now()
@@ -48,10 +47,7 @@ const start = async (routes: number, variant: string) => {
 	for (let i = 1; i < routes; i++) await call(i)
 	const allMs = performance.now() - began
 
-	const status = readFileSync(`/proc/${child.pid}/status`, 'utf8')
-	const mb = (key: string) =>
-		Number(new RegExp(`${key}:\\s+(\\d+)`).exec(status)![1]) / 1024
-	const result = { firstMs, allMs, privateMb: mb('RssAnon'), rssMb: mb('VmRSS') }
+	const result = { firstMs, allMs, ...memoryOf(child.pid) }
 	child.kill()
 	await child.exited
 	return result
@@ -72,6 +68,8 @@ for (const routes of counts) {
 		const values = rows
 			.filter((r) => r.routes === routes && r.variant === variant)
 			.map((r) => r[metric])
+			.filter((value) => value !== null)
+		if (!values.length) return 'n/a'
 		return `${median(values).toFixed(1)} (${Math.min(...values).toFixed(1)}-${Math.max(...values).toFixed(1)})`
 	}
 	console.log(`\n${routes} routes, each with its own 5-field schema\n`)

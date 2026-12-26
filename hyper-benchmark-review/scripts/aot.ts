@@ -1,16 +1,17 @@
 // Is Elysia faster or slower with its AOT plugin? Paired by round, in shuffled
 // order. "control" is a copy of the published binary: its result is pure noise.
-import { copyFileSync } from 'node:fs'
-import { bin, bombard, save, scenarios, shuffle, startServer, table, type Scenario } from './lib'
+import { copyFileSync, rmSync } from 'node:fs'
+import { bin, bombard, change, save, scenarios, shuffle, startServer, table, type Scenario } from './lib'
 
 const base = 'elysia-published'
 const control = 'elysia-control'
 const aot = 'elysia-aot'
-const rounds = 12
-const t95 = 2.201 // Student's t, 11 degrees of freedom
+const rounds = Number(process.env.ROUNDS ?? 12)
 const tests = Object.keys(scenarios) as Scenario[]
 const rows: { round: number; target: string; test: Scenario; rps: number }[] = []
 
+// macOS refuses to run a signed binary that was overwritten in place
+rmSync(`${bin}/${control}`, { force: true })
 copyFileSync(`${bin}/${base}`, `${bin}/${control}`)
 
 for (let round = 0; round < rounds; round++)
@@ -23,20 +24,10 @@ for (let round = 0; round < rounds; round++)
 	}
 save('aot', { rounds, seconds: 1, rows })
 
-const rps = (round: number, target: string, test: string) =>
-	rows.find((r) => r.round === round && r.target === target && r.test === test)!.rps
-const percent = (log: number) => `${((Math.exp(log) - 1) * 100).toFixed(1)}%`
-const compare = (target: string, test: string) => {
-	const diffs = Array.from({ length: rounds }, (_, round) =>
-		Math.log(rps(round, target, test) / rps(round, base, test))
-	)
-	const mean = diffs.reduce((a, b) => a + b) / rounds
-	const deviation = Math.sqrt(
-		diffs.reduce((sum, d) => sum + (d - mean) ** 2, 0) / (rounds - 1)
-	)
-	const margin = (t95 * deviation) / Math.sqrt(rounds)
-	return `${percent(mean)} (${percent(mean - margin)} to ${percent(mean + margin)})`
-}
+const values = (target: string, test: string) =>
+	rows.filter((r) => r.target === target && r.test === test).map((r) => r.rps)
+const compare = (target: string, test: string) =>
+	change(values(base, test), values(target, test))
 console.log(
 	table(
 		['Test', 'Identical copy (noise)', 'With the AOT plugin'],

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -7,7 +7,10 @@ export const work = `${root}/.work`
 export const bin = `${work}/bin`
 export const hyperDir = `${work}/hyper`
 export const hyperCommit = 'ee967594bdb1fb13c5b4a8e075063560d5436725'
-export const bombardier = process.env.BOMBARDIER ?? 'bombardier'
+// Child processes must use the same Bun as this one, even when started by bunx
+export const bun = process.execPath
+// scripts/setup.ts downloads this one
+export const bombardier = process.env.BOMBARDIER ?? `${work}/tools/bombardier`
 // Point this at a patched copy to test a fix
 export const runner =
 	process.env.HYPER_RUNNER ?? `${hyperDir}/tools/bench-techempower.ts`
@@ -60,6 +63,53 @@ export const table = (header: string[], rows: (string | number)[][]) =>
 		.map((row) => `| ${row.join(' | ')} |`)
 		.join('\n')
 
+// Two-sided 95% critical values of Student's t, by degrees of freedom
+const t95 = [
+	12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201,
+	2.179, 2.16, 2.145, 2.131, 2.12, 2.11, 2.101, 2.093
+]
+
+/** Average change from `before` to `after`, paired by round, with its 95% interval */
+export const change = (before: number[], after: number[]) => {
+	const count = before.length
+	const diffs = after.map((value, i) => Math.log(value / before[i]!))
+	const mean = diffs.reduce((a, b) => a + b) / count
+	const deviation = Math.sqrt(
+		diffs.reduce((sum, d) => sum + (d - mean) ** 2, 0) / (count - 1)
+	)
+	const margin = ((t95[count - 2] ?? 2.1) * deviation) / Math.sqrt(count)
+	const percent = (log: number) => `${((Math.exp(log) - 1) * 100).toFixed(1)}%`
+	return `${percent(mean)} (${percent(mean - margin)} to ${percent(mean + margin)})`
+}
+
+const ps = (pid: number, field: string) =>
+	Bun.spawnSync(['ps', '-o', `${field}=`, '-p', String(pid)]).stdout.toString().trim()
+
+/** Memory in MB. macOS has no simple equivalent of Linux's private memory. */
+export const memoryOf = (pid: number) => {
+	if (process.platform !== 'linux')
+		return { rssMb: Number(ps(pid, 'rss')) / 1024, privateMb: null }
+	const status = readFileSync(`/proc/${pid}/status`, 'utf8')
+	const mb = (key: string) =>
+		Number(new RegExp(`${key}:\\s+(\\d+)`).exec(status)![1]) / 1024
+	return { rssMb: mb('VmRSS'), privateMb: mb('RssAnon') }
+}
+
+/** CPU time used so far by all threads, in ms */
+export const cpuTimeOf = (pid: number) => {
+	if (process.platform !== 'linux')
+		// "minutes:seconds.hundredths", with hours in front when needed
+		return (
+			ps(pid, 'time')
+				.split(':')
+				.reduce((total, part) => total * 60 + Number(part), 0) * 1000
+		)
+	const stat = readFileSync(`/proc/${pid}/stat`, 'utf8')
+	const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
+	// Assumes the usual 100 Hz clock
+	return (Number(fields[11]) + Number(fields[12])) * 10
+}
+
 export const startServer = async (name: string) => {
 	const child = Bun.spawn([`${bin}/${name}`], {
 		env: { ...process.env, NODE_ENV: 'production', PORT: '0' },
@@ -72,18 +122,8 @@ export const startServer = async (name: string) => {
 
 	return {
 		port: Number(port),
-		rssMb: () =>
-			Number(
-				/VmRSS:\s+(\d+)/.exec(
-					readFileSync(`/proc/${child.pid}/status`, 'utf8')
-				)?.[1]
-			) / 1024,
-		/** CPU time used so far, all threads. Assumes the usual 100 Hz clock. */
-		cpuMs: () => {
-			const stat = readFileSync(`/proc/${child.pid}/stat`, 'utf8')
-			const fields = stat.slice(stat.lastIndexOf(')') + 2).split(' ')
-			return (Number(fields[11]) + Number(fields[12])) * 10
-		},
+		rssMb: () => memoryOf(child.pid).rssMb,
+		cpuMs: () => cpuTimeOf(child.pid),
 		stop: async () => {
 			child.kill()
 			await child.exited
@@ -102,7 +142,7 @@ export const hyperLoad = async (options: {
 }) => {
 	const { port, raw, workers = 2, pipeline = 1 } = options
 	const children = Array.from({ length: workers }, () =>
-		Bun.spawn(['bun', 'run', runner], {
+		Bun.spawn([bun, 'run', runner], {
 			env: {
 				...process.env,
 				TFB_LOAD_WORKER: '1',
@@ -181,9 +221,23 @@ export const bombard = async (
 	}
 }
 
-export const save = (name: string, data: unknown) =>
+/**
+ * Every machine gets its own folder, for example results/apple-m4. The files
+ * directly in results/ belong to the published tables and are never overwritten.
+ */
+export const machine =
+	process.env.MACHINE ??
+	(cpus()[0]?.model ?? 'unknown')
+		.toLowerCase()
+		.replace(/\((r|tm)\)/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')
+export const resultsDir = `${root}/results/${machine}`
+
+export const save = (name: string, data: unknown) => {
+	if (!existsSync(resultsDir)) mkdirSync(resultsDir, { recursive: true })
 	writeFileSync(
-		`${root}/results/${name}.json`,
+		`${resultsDir}/${name}.json`,
 		JSON.stringify(
 			{
 				date: new Date().toISOString().slice(0, 10),
@@ -199,3 +253,4 @@ export const save = (name: string, data: unknown) =>
 			'\t'
 		) + '\n'
 	)
+}

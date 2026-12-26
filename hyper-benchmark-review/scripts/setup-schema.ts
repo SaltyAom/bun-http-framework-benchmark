@@ -1,8 +1,8 @@
 // Builds the Elysia apps with schemas in four ways: Bun's JIT or Bun's AOT
 // compiler, each with and without Elysia's AOT plugin. All other options are the
 // same. Run scripts/setup.ts first.
-import { copyFileSync, statSync, writeFileSync } from 'node:fs'
-import { bin, work } from './lib'
+import { copyFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { bin, bun, work } from './lib'
 
 const dir = `${work}/elysia-v2`
 copyFileSync(`${import.meta.dir}/apps/elysia-schema.ts`, `${dir}/schema.ts`)
@@ -47,8 +47,9 @@ for (const app of ['schema', 'routes-25', 'routes-1000']) {
 	for (const mode of ['jit', 'aot'])
 		for (const plugin of ['plain', 'plugin']) {
 			const name = `${app}-${mode}-${plugin}`
+			rmSync(`${bin}/${name}`, { force: true })
 			const child = Bun.spawn(
-				['bun', 'build-schema.ts', `${app}.ts`, mode, plugin, `${bin}/${name}`],
+				[bun, 'build-schema.ts', `${app}.ts`, mode, plugin, `${bin}/${name}`],
 				{ cwd: dir, stdout: 'pipe', stderr: 'inherit' }
 			)
 			const kb = (await new Response(child.stdout).text()).trim()
@@ -57,5 +58,6 @@ for (const app of ['schema', 'routes-25', 'routes-1000']) {
 			console.log(`${name}: bundle ${kb} KB, binary ${mib.toFixed(1)} MiB`)
 		}
 	// An identical file, to measure noise
+	rmSync(`${bin}/${app}-aot-control`, { force: true })
 	copyFileSync(`${bin}/${app}-aot-plain`, `${bin}/${app}-aot-control`)
 }

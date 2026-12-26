@@ -1,7 +1,7 @@
 // Clones Hyper at the reviewed commit, installs pinned Elysia versions and
-// compiles every server into .work/bin. Needs Bun 1.5.0, git and bombardier.
-import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
-import { bin, bombardier, hyperCommit, hyperDir, work } from './lib'
+// compiles every server into .work/bin. Needs Bun 1.5.0 and git.
+import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { bin, bombardier, bun, hyperCommit, hyperDir, root, work } from './lib'
 
 const elysiaVersions = { v1: '1.4.34', v2: '2.0.0-rc.13' }
 const apps = `${import.meta.dir}/apps`
@@ -19,14 +19,46 @@ const run = async (cmd: string[], cwd = work) => {
 
 if (!Bun.version.startsWith('1.5.'))
 	console.warn(`Published run used Bun 1.5.0, this is ${Bun.version}`)
+
+// Official release binaries of bombardier 1.2.6, with their SHA-256
+const bombardierHashes: Record<string, string> = {
+	'darwin-arm64': '8b2695638ca954f6c0bc68fd077c96141f8386b32c4c1463920cd45ef05133fd',
+	'darwin-amd64': 'b44670aed10a7261572486aff1442d7434a5f4f82fb2561b189b95ff134222a6',
+	'linux-arm64': '3064a2c7639b8f4c682895cbd8f7791c272200066d68837591e3204988cd6190',
+	'linux-amd64': 'c29be68fb6711434d50d8c25bc5ce08d33d8265871e6e1a518b3775e530fbb9b'
+}
+if (!process.env.BOMBARDIER && !existsSync(bombardier)) {
+	const platform = `${process.platform}-${process.arch === 'x64' ? 'amd64' : process.arch}`
+	const expected = bombardierHashes[platform]
+	if (!expected) throw new Error(`Unsupported platform: ${platform}`)
+	const response = await fetch(
+		`https://github.com/codesenberg/bombardier/releases/download/v1.2.6/bombardier-${platform}`
+	)
+	if (!response.ok) throw new Error(`bombardier download failed: ${response.status}`)
+	const file = await response.bytes()
+	if (new Bun.CryptoHasher('sha256').update(file).digest('hex') !== expected)
+		throw new Error('bombardier download has the wrong checksum')
+	mkdirSync(`${work}/tools`, { recursive: true })
+	writeFileSync(bombardier, file)
+	chmodSync(bombardier, 0o755)
+}
 await run([bombardier, '--version'], '.')
 
+rmSync(bin, { recursive: true, force: true })
 mkdirSync(bin, { recursive: true })
 if (!existsSync(hyperDir))
 	await run(['git', 'clone', 'https://github.com/pontusab/hyper', hyperDir])
 await run(['git', 'checkout', '--quiet', hyperCommit], hyperDir)
 
-const compile = ['bun', 'compile', '--production', '--trim']
+// A second copy with the fixes applied, for scripts/counting.ts
+const fixed = `${work}/hyper-fixed`
+if (!existsSync(fixed)) {
+	await run(['git', 'clone', '--quiet', hyperDir, fixed])
+	const fixes = [...new Bun.Glob('*.patch').scanSync(`${root}/fixes`)].sort()
+	await run(['git', 'apply', ...fixes.map((file) => `${root}/fixes/${file}`)], fixed)
+}
+
+const compile = [bun, 'compile', '--production', '--trim']
 
 // Same flags as Hyper's runner
 for (const name of ['hyper-minimal', 'hyper-default'])
@@ -44,7 +76,7 @@ for (const [major, version] of Object.entries(elysiaVersions)) {
 		`${dir}/package.json`,
 		JSON.stringify({ private: true, dependencies: { elysia: version } })
 	)
-	await run(['bun', 'install', '--no-progress'], dir)
+	await run([bun, 'install', '--no-progress'], dir)
 	for (const app of ['elysia-published', 'elysia-aot', 'elysia-fetch'])
 		copyFileSync(`${apps}/${app}.ts`, `${dir}/${app}.ts`)
 }
@@ -71,7 +103,7 @@ const result = await Bun.build({
 process.exit(result.success ? 0 : 1)
 `
 )
-await run(['bun', 'build.ts'], v2)
+await run([bun, 'build.ts'], v2)
 
 // Hello-world bundle size, measured like Hyper's runner (bun build --minify)
 writeFileSync(
@@ -89,7 +121,7 @@ process.exit(0)
 `
 )
 console.log(`Elysia ${elysiaVersions.v2} hello-world bundle:`)
-console.log(await run(['bun', 'hello-build.ts'], v2))
+console.log(await run([bun, 'hello-build.ts'], v2))
 
 for (const name of [
 	'hyper-minimal',
